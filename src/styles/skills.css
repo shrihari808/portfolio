@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Section 5: Technical Stack (Dark Contrast Band — 3x2 Hairline Matrix)
+   ========================================================================== */
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--inv-line);
+  border: 1px solid var(--inv-line);
+  border-radius: var(--r-md);
+  overflow: hidden;
+}
+
+.skill-col {
+  background: var(--inv-bg);
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: background-color 160ms ease;
+}
+
+.skill-col:hover {
+  background: var(--inv-surface);
+}
+
+.skill-col-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.skill-col h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--inv-ink);
+}
+
+.skill-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.skill-items {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--inv-muted);
+}

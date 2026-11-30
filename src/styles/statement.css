@@ -1,0 +1,52 @@
+/* ==========================================================================
+   Section 2: Editorial Thesis Statement (Scroll-scrubbed word-highlight)
+   ========================================================================== */
+
+.statement-band {
+  padding-block: clamp(56px, 8vw, 96px);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.statement-text {
+  font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.028em;
+  max-width: 34ch;
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.statement-text strong {
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* Word-highlight progressive reveal (JS adds .wh-ready on init) */
+.statement-text.wh-ready .wh-word {
+  color: var(--muted);
+  opacity: 0.42;
+  transition: color 220ms ease, opacity 220ms ease;
+}
+
+.statement-text.wh-ready .wh-word.is-on {
+  color: var(--ink);
+  opacity: 1;
+}
+
+.statement-text.wh-ready strong .wh-word.is-on {
+  color: var(--accent);
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .statement-text.wh-ready .wh-word {
+    color: var(--ink);
+    opacity: 1;
+  }
+  .statement-text.wh-ready strong .wh-word {
+    color: var(--accent);
+    opacity: 1;
+  }
+}

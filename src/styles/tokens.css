@@ -1,48 +1,131 @@
-/* ============================================================= Design Tokens (Electric Purple Palette) */
+/* ==========================================================================
+   Design Tokens — Calibrated Glacial Frost Palette
+   Single strict system: Geist + Geist Mono, sharp 4/6/8px radii, 1px lines
+   ========================================================================== */
+
 :root {
-  --bg: #070914;
-  --bg-elevated: #0E1222;
-  --bg-card: rgba(11, 15, 28, 0.94);
-  --bg-card-inner: rgba(18, 24, 44, 0.72);
-  --border: #232B42;
-  --border-focus: #3D4B75;
-  --border-light: rgba(255, 255, 255, 0.12);
-  --text: #F8FAFC;            /* Ultra-crisp slate-50 (19.5:1 ratio) */
-  --text-dim: #CBD5E1;        /* Slate-300: High-contrast legible body (13:1 ratio) */
-  --text-muted: #94A3B8;      /* Slate-400: High-contrast metadata/subtitles (7.8:1 ratio) */
-  --accent: #C490FF;          /* Electric Violet / Purple Core (8.5:1 ratio) */
-  --accent-glow: rgba(196, 144, 255, 0.45);
-  --accent-glow-subtle: rgba(196, 144, 255, 0.15);
-  --mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  /* Calibrated blue-cyan off-white ground & surfaces (zero harsh #fff glare) */
+  --bg: #e6eff3;
+  --surface: #dae7ed;
+  --surface-card: #eff5f8;
+  --ink: #132229;
+  --ink-2: #2c404a;
+  --muted: #4b616c;
+  --line: rgba(19, 34, 41, 0.12);
+  --line-strong: rgba(19, 34, 41, 0.24);
+
+  /* Single calibrated ocean-teal accent (WCAG AA/AAA on light ground & buttons) */
+  --accent: #0b6773;
+  --accent-hover: #08515b;
+  --accent-soft: rgba(11, 103, 115, 0.11);
+  --accent-ink: #f3f8fa;
+
+  /* Dark contrast band & closing footer */
+  --inv-bg: #111a20;
+  --inv-surface: #18242c;
+  --inv-ink: #e6eff3;
+  --inv-muted: #8fa5b2;
+  --inv-line: rgba(230, 239, 243, 0.13);
+  --inv-accent: #5ec4d0;
+
+  /* Tinted shadows & semantic status */
+  --shadow-subtle: 0 1px 2px rgba(19, 34, 41, 0.05), 0 10px 26px -18px rgba(19, 34, 41, 0.16);
+  --shadow-drawer: 0 12px 30px -10px rgba(19, 34, 41, 0.22);
+  --status-ok-bg: rgba(11, 103, 115, 0.12);
+  --status-ok-fg: #08535d;
+
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* Type scale */
+  --t-h1: clamp(2.35rem, 4.1vw, 3.5rem);
+  --t-h2: clamp(1.7rem, 2.5vw, 2.35rem);
+  --t-h3: clamp(1.15rem, 1.35vw, 1.32rem);
+  --t-lead: clamp(1.02rem, 1.2vw, 1.15rem);
+  --t-body: 0.98rem;
+  --t-small: 0.875rem;
+  --t-label: 0.8125rem;
+
+  /* Sharp-engineered radius scale */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  /* Spacing & container */
+  --wrap: 1200px;
+  --gut: clamp(20px, 4vw, 48px);
+  --nav-h: 64px;
+  --btn-h: 44px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 html {
+  margin: 0;
+  padding: 0;
   -webkit-text-size-adjust: 100%;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border-focus) var(--bg);
+  scroll-behavior: smooth;
 }
-/* Slim themed scrollbar (WebKit/Blink fallback for scrollbar-color) */
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb {
-  background: var(--border-focus);
-  border-radius: 8px;
-  border: 2px solid var(--bg);
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
-::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
 body {
   margin: 0;
+  padding: 0;
   background: var(--bg);
-  color: var(--text-dim);
-  font-family: var(--sans);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.62;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Selection */
-::selection { background: var(--accent); color: var(--bg); }
+::selection {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+h1, h2, h3, h4, p, ul, dl, dt, dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* Crisp SVG icon sizing */
+.ic {
+  flex-shrink: 0;
+  object-fit: contain;
+}
+.ic-14 { width: 14px; height: 14px; }
+.ic-16 { width: 16px; height: 16px; }
+.ic-18 { width: 18px; height: 18px; }
+
+/* Ensure dark monochrome SVGs stay visible on dark contrast band */
+.section--dark .ic-inv {
+  filter: brightness(0) invert(1);
+}
+
+/* Lift dark-hued brand icons (.NET, PostgreSQL, MySQL) on dark contrast band */
+.section--dark .ic-lift {
+  filter: brightness(1.65) saturate(1.1);
+}
