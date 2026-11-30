@@ -1,79 +1,163 @@
-/* ============================================================= Modern Contact Cards */
-.contact-card-grid {
+/* ==========================================================================
+   Section 7: Contact Strip & Dark Closing Wordmark Footer
+   ========================================================================== */
+
+.contact-layout {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
 }
-.contact-channel-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: clamp(24px, 2.5vw, 32px);
-  text-decoration: none;
-  color: var(--text);
+
+.contact-primary {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 160px;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
-  transition: all 0.25s ease;
-  /* Text stays selectable/copyable even though the whole card is a link */
-  cursor: pointer;
-  user-select: text;
-  -webkit-user-select: text;
-  -webkit-user-drag: none;
+  align-items: flex-start;
+  gap: 18px;
 }
-.contact-channel-card:hover {
+
+.contact-email {
+  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--line-strong);
+  padding-bottom: 4px;
+  word-break: break-all;
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.contact-email:hover {
+  color: var(--accent);
   border-color: var(--accent);
-  transform: translateY(-3px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
 }
-/* Hover accent wash on the card's own background (::before belongs to BorderGlow's mesh border) */
-.contact-channel-card:hover {
-  background-image: radial-gradient(circle at 85% 15%, rgb(196 144 255 / 6%), transparent 60%);
+
+.contact-email:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 3px;
 }
-.contact-channel-card:focus-visible {
+
+.contact-primary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.copy-status {
+  min-height: 1.2em;
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--accent);
+}
+
+.contact-links {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+
+.contact-link-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: padding-left 160ms var(--ease);
+}
+
+.contact-link-row:hover {
+  padding-left: 6px;
+}
+
+.contact-link-row:hover strong,
+.contact-link-row:hover .contact-link-handle {
+  color: var(--accent);
+}
+
+.contact-link-row:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
+  border-radius: 3px;
 }
-.contact-card-title,
-.contact-card-sub {
-  cursor: text;
-}
-.contact-card-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 14px;
-}
-.contact-badge {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 600;
-}
-.contact-arrow {
-  color: #94A3B8;
-  font-size: 18px;
-  transition: transform 0.2s, color 0.2s;
-}
-.contact-channel-card:hover .contact-arrow {
-  color: var(--accent);
-  transform: translate(2px, -2px);
-}
-.contact-card-title {
-  font-size: clamp(17px, 1.6vw, 21px);
+
+.contact-link-row strong {
+  display: block;
+  font-size: 1rem;
   font-weight: 500;
-  color: #FFFFFF;
-  margin-bottom: 8px;
+  color: var(--ink);
+  transition: color 150ms ease;
 }
-.contact-card-sub {
-  font-size: 13.5px;
-  color: #CBD5E1;
-  line-height: 1.6;
-  margin: 0;
+
+.contact-link-row small {
+  display: block;
+  font-size: var(--t-small);
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.contact-link-handle {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 150ms ease;
+}
+
+/* Dark Closing Wordmark Footer (Composio-inspired close-word) */
+.site-footer {
+  background: var(--inv-bg);
+  color: var(--inv-ink);
+  border-top: 1px solid var(--inv-line);
+  padding-top: clamp(56px, 7vw, 88px);
+  padding-bottom: clamp(40px, 5vw, 56px);
+}
+
+.footer-wordmark {
+  font-size: clamp(2.4rem, 8.6vw, 6.8rem);
+  font-weight: 500;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
+  color: var(--inv-ink);
+  padding-bottom: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--inv-line);
+  user-select: none;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  padding-top: 24px;
+  font-size: var(--t-label);
+  color: var(--inv-muted);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-nav a {
+  color: var(--inv-muted);
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.footer-nav a:hover {
+  color: var(--inv-ink);
+}
+
+.footer-nav a:focus-visible {
+  outline: 2px solid var(--inv-accent);
+  outline-offset: 3px;
+  border-radius: 3px;
 }

@@ -1,8 +1,8 @@
 {
   "name": "shrihari-portfolio",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Portfolio of Shrihari Kulkarni: SDE, Systems Architect, and AI Developer showcasing low-latency architectures, RAG pipelines, and interactive Three.js/WebGL experiences.",
+  "description": "Portfolio of Shrihari Kulkarni: Backend & Applied AI Engineer and Systems Architect specializing in low-latency .NET/C# and Python/FastAPI services, evaluated RAG pipelines, and enterprise LLM gateways.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,18 +11,15 @@
   },
   "keywords": [
     "portfolio",
-    "threejs",
-    "webgl",
+    "backend",
+    "applied-ai",
     "systems-architect",
     "software-engineer",
-    "full-stack"
+    "rag"
   ],
   "author": "Shrihari Kulkarni",
   "license": "MIT",
   "devDependencies": {
     "vite": "^6.0.0"
-  },
-  "dependencies": {
-    "three": "^0.170.0"
   }
 }

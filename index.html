@@ -3,693 +3,717 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Shrihari Kulkarni — Backend &amp; Applied AI Engineer | Systems Architect</title>
-  <meta name="description" content="Portfolio of Shrihari Kulkarni: Backend &amp; Applied AI Engineer (SDE at Invendis) and Systems Architect specializing in low-latency .NET/C# &amp; Python/FastAPI services, evaluated RAG pipelines, LLM gateways, and published ML research.">
+  <title>Shrihari Kulkarni | Backend and Applied AI Engineer</title>
+  <meta name="description" content="Portfolio of Shrihari Kulkarni: Backend and Applied AI Engineer (SDE at Invendis) specializing in low-latency .NET/C# and Python/FastAPI services, evaluated RAG pipelines, enterprise LLM gateways, and published ML research.">
   <link rel="canonical" href="https://shrihari-kulkarni.vercel.app/">
-  <meta name="theme-color" content="#070914">
+  <meta name="theme-color" content="#e6eff3">
 
-  <!-- Social previews: Open Graph & Twitter -->
+  <!-- Open Graph & Twitter -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Shrihari Kulkarni">
-  <meta property="og:title" content="Shrihari Kulkarni — Backend &amp; Applied AI Engineer | Systems Architect">
-  <meta property="og:description" content="Backend &amp; Applied AI Engineer (1.5+ yrs) shipping Python/FastAPI and .NET services in production, LLM gateways with semantic routing, and evaluated RAG systems.">
+  <meta property="og:title" content="Shrihari Kulkarni | Backend and Applied AI Engineer">
+  <meta property="og:description" content="Backend and Applied AI Engineer shipping low-latency .NET and Python/FastAPI services, enterprise LLM gateways with semantic routing, and evaluated RAG systems.">
   <meta property="og:url" content="https://shrihari-kulkarni.vercel.app/">
   <meta property="og:image" content="https://shrihari-kulkarni.vercel.app/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Shrihari Kulkarni — Backend &amp; Applied AI Engineer | Systems Architect">
+  <meta property="og:image:alt" content="Shrihari Kulkarni, Backend and Applied AI Engineer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Shrihari Kulkarni — Backend &amp; Applied AI Engineer | Systems Architect">
-  <meta name="twitter:description" content="Backend &amp; Applied AI Engineer (1.5+ yrs) shipping Python/FastAPI and .NET services in production, LLM gateways with semantic routing, and evaluated RAG systems.">
+  <meta name="twitter:title" content="Shrihari Kulkarni | Backend and Applied AI Engineer">
+  <meta name="twitter:description" content="Backend and Applied AI Engineer shipping low-latency .NET and Python/FastAPI services, enterprise LLM gateways, and evaluated RAG systems.">
   <meta name="twitter:image" content="https://shrihari-kulkarni.vercel.app/og-image.png">
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070914'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23C490FF'/%3E%3Cpath d='M8 16h16M16 8v16' stroke='%23F2F4FB' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E">
-  
-  <!-- Typography: JetBrains Mono -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+  <!-- Typography: Geist & Geist Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- Stylesheets -->
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Hero entrance guard -->
+  <script>
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('m-enter');
+      setTimeout(function () { document.documentElement.classList.add('m-enter-done'); }, 700);
+    }
+  </script>
+
   <link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
 
-  <!-- Background Canvas Stack -->
-  <div id="bg-layer"></div>
-  <div id="bg-container"></div>
-  <div id="vignette"></div>
+  <!-- ========================================================= Fixed Header -->
+  <header class="site-nav" id="topNav">
+    <div class="wrap nav-inner">
+      <a class="skip-link" href="#main">Skip to content</a>
 
-  <!-- Header Navigation -->
-  <header class="nav" id="topNav">
-    <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu">
-      <span class="nav-toggle-icon" aria-hidden="true"></span>
-      <span class="nav-toggle-label">Menu</span>
-    </button>
-
-    <nav class="nav-links" id="navMenu" aria-label="Sections">
-      <a href="#experience">Experience</a>
-      <a href="#works">Projects &amp; Research</a>
-      <a href="#arsenal">Arsenal</a>
-      <a href="#credentials">Credentials</a>
-      <a href="#contact">Contact</a>
-    </nav>
-
-    <div class="nav-actions">
-      <a href="/cv/Shrihari_Kulkarni_CV.pdf" target="_blank" rel="noopener" class="specular-button specular-button--sm btn-secondary" data-radius="999" data-tint="#ffffff" data-tint-opacity="0.05" data-line-color="#c084fc" data-base-color="#2e1065" data-glow="1.1">
-        <canvas class="specular-button__light" aria-hidden="true"></canvas>
-        <span class="specular-button__label">Résumé ↓</span>
+      <a href="#top" class="nav-brand">
+        <span class="nav-mark" aria-hidden="true">SK</span>
+        <span class="nav-name">Shrihari Kulkarni</span>
       </a>
-      <a href="https://github.com/shrihari808" target="_blank" rel="noopener" class="specular-button specular-button--sm btn-cta" data-radius="999" data-tint="#00f5ff" data-tint-opacity="0.12" data-line-color="#00f5ff" data-base-color="#0b2b3a" data-glow="1.2">
-        <canvas class="specular-button__light" aria-hidden="true"></canvas>
-        <span class="specular-button__label">GitHub ↗</span>
-      </a>
+
+      <nav class="nav-links" id="navMenu" aria-label="Primary sections">
+        <a href="#experience">Experience</a>
+        <a href="#works">Projects</a>
+        <a href="#arsenal">Skills</a>
+        <a href="#credentials">Credentials</a>
+        <a href="#contact">Contact</a>
+        <a href="/cv/Shrihari_Kulkarni_CV.pdf" target="_blank" rel="noopener" class="nav-drawer-cv">Download CV</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/shrihari808" target="_blank" rel="noopener" class="nav-text-link">GitHub</a>
+        <a href="/cv/Shrihari_Kulkarni_CV.pdf" target="_blank" rel="noopener" class="btn btn--primary btn--nav">Download CV</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-label">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="page-container" id="top">
+  <main id="main">
+    <div id="top"></div>
 
-    <!-- ========================================================= Hero Section -->
-    <section id="hero">
-      <div class="hero-copy">
-        <div class="status-badge">
-          <span>SDE @ INVENDIS · MAR 2026 – PRESENT · BANGALORE, IN</span>
+    <!-- ========================================================= 1. Split Hero -->
+    <section class="section hero" id="hero" aria-labelledby="hero-heading">
+      <div class="wrap hero-grid">
+        <div class="hero-copy" data-enter-stagger>
+          <p class="hero-status">SDE at Invendis · Bangalore, India</p>
+
+          <h1 id="hero-heading" class="hero-title">
+            Shrihari Kulkarni.<br><span class="muted">Backend &amp; applied AI.</span>
+          </h1>
+
+          <p class="hero-lead">
+            Shipping low-latency .NET and Python/FastAPI services, evaluated RAG engines, and enterprise LLM gateways in production.
+          </p>
+
+          <div class="btn-row">
+            <a href="#works" class="btn btn--primary">
+              <span>View projects</span>
+              <svg class="btn-arrow" viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M3.5 8h9m0 0-3.5-3.5M12.5 8l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#contact" class="btn btn--secondary">Get in touch</a>
+          </div>
+
+          <dl class="hero-metrics" aria-label="Verified production metrics">
+            <div class="hero-metric">
+              <dt>Query latency cut</dt>
+              <dd>77%</dd>
+            </div>
+            <div class="hero-metric">
+              <dt>LLM overhead cut</dt>
+              <dd>80%</dd>
+            </div>
+            <div class="hero-metric">
+              <dt>RAG RAM ceiling</dt>
+              <dd>&lt;512 MB</dd>
+            </div>
+          </dl>
         </div>
 
-        <h1 class="hero-title">
-          Shrihari Kulkarni
-        </h1>
-        <span class="hero-role-tag">Backend &amp; Applied AI Engineer · Systems Architect</span>
+        <!-- Right column: Interactive Production Impact Ledger -->
+        <aside class="ledger-panel" aria-label="Production impact ledger" data-enter-panel>
+          <div class="ledger-head">
+            <span class="ledger-title">Shipped systems</span>
+            <span class="ledger-meta">2024 to 2026</span>
+          </div>
 
-        <p class="hero-lead">
-          Backend and Applied AI Engineer (1.5+ yrs) shipping high-throughput Python/FastAPI and .NET/C# services in production. Experienced in architecting evaluated multi-source RAG systems (-62% p95 latency, 97.8% Hit@10 across 55 queries), enterprise LLM gateways with semantic routing and Redis caching, optimizing .NET/MySQL query engines by 77% (6.5s → 1.5s), and published ML research (MDPI Sensors).
+          <div class="ledger-rows">
+            <a href="#exp-invendis" class="ledger-row">
+              <div class="ledger-row-main">
+                <img class="ic ic-18 ic-lift" src="/icons/dotnet.svg" alt="" width="18" height="18" aria-hidden="true">
+                <div>
+                  <strong>Invendis Reporting API</strong>
+                  <small>.NET Core · Dapper · 300+ MySQL tables</small>
+                </div>
+              </div>
+              <span class="ledger-badge">6.5s to 1.5s</span>
+            </a>
+
+            <a href="#exp-airrchip" class="ledger-row">
+              <div class="ledger-row-main">
+                <img class="ic ic-18" src="/icons/fastapi.svg" alt="" width="18" height="18" aria-hidden="true">
+                <div>
+                  <strong>Airrchip LLM Gateway</strong>
+                  <small>FastAPI · RouteLLM · Redis · RBAC</small>
+                </div>
+              </div>
+              <span class="ledger-badge">-80% spend</span>
+            </a>
+
+            <a href="#project-marketmind" class="ledger-row">
+              <div class="ledger-row-main">
+                <img class="ic ic-18" src="/icons/python.svg" alt="" width="18" height="18" aria-hidden="true">
+                <div>
+                  <strong>MarketMind RAG Engine</strong>
+                  <small>LanceDB · BM25 rerank · SSE streaming</small>
+                </div>
+              </div>
+              <span class="ledger-badge">97.8% Hit@10</span>
+            </a>
+
+            <a href="#project-solar" class="ledger-row">
+              <div class="ledger-row-main">
+                <img class="ic ic-18" src="/icons/espressif.svg" alt="" width="18" height="18" aria-hidden="true">
+                <div>
+                  <strong>Solar IoT Research (MDPI)</strong>
+                  <small>TCN-GNN · XGBoost · ESP32 INT8 edge</small>
+                </div>
+              </div>
+              <span class="ledger-badge">R² = 0.998</span>
+            </a>
+          </div>
+
+          <div class="ledger-foot">
+            <span class="ledger-foot-label">Multi-tenant APIs</span>
+            <span class="ledger-foot-val">100+ dynamic schema templates</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ========================================================= 2. Editorial Statement (word-highlight) -->
+    <section class="section statement-band" id="statement" aria-label="Engineering focus">
+      <div class="wrap">
+        <p class="statement-text" data-word-highlight>
+          I build backend services and AI pipelines that hold up under real load, <strong>measured by p95 latency, memory ceilings,</strong> and evaluated retrieval accuracy rather than demos.
         </p>
-
-        <div class="hero-actions">
-          <a href="#experience" class="specular-button specular-button--md btn-cta" data-radius="999" data-tint="#00f5ff" data-tint-opacity="0.14" data-line-color="#00f5ff" data-base-color="#0b2b3a" data-glow="1.3">
-            <canvas class="specular-button__light" aria-hidden="true"></canvas>
-            <span class="specular-button__label">Experience ↓</span>
-          </a>
-          <a href="#works" class="specular-button specular-button--md btn-secondary" data-radius="999" data-tint="#ffffff" data-tint-opacity="0.05" data-line-color="#38bdf8" data-base-color="#1e293b" data-glow="1.0">
-            <canvas class="specular-button__light" aria-hidden="true"></canvas>
-            <span class="specular-button__label">Projects &amp; Research ↓</span>
-          </a>
-          <a href="#contact" class="specular-button specular-button--md theme-pill" data-radius="999" data-tint="#c084fc" data-tint-opacity="0.08" data-line-color="#c084fc" data-base-color="#2e1065" data-glow="1.1">
-            <canvas class="specular-button__light" aria-hidden="true"></canvas>
-            <span class="specular-button__label">Get in Touch →</span>
-          </a>
-          <a href="/cv/Shrihari_Kulkarni_CV.pdf" target="_blank" rel="noopener" class="specular-button specular-button--md btn-secondary" data-radius="999" data-tint="#ffffff" data-tint-opacity="0.05" data-line-color="#c084fc" data-base-color="#2e1065" data-glow="1.0">
-            <canvas class="specular-button__light" aria-hidden="true"></canvas>
-            <span class="specular-button__label">Download CV ↓</span>
-          </a>
-        </div>
       </div>
+    </section>
 
-      <!-- Telemetry Counters: Real Engineering Data from CV -->
-      <div class="telemetry-grid">
-        <div class="telemetry-item">
-          <div class="telemetry-val">77%</div>
-          <div class="telemetry-lbl">Query Latency Cut</div>
-          <div class="telemetry-sub">6.5s → 1.5s on 1,000+ row queries across 300+ MySQL tables via Dapper &amp; caching</div>
+    <!-- ========================================================= 3. Experience Ledger -->
+    <section class="section section--ruled" id="experience" aria-labelledby="experience-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="experience-heading">Experience. <span class="muted">Production engineering across backend and AI teams.</span></h2>
+          <p class="sec-lead">1.5+ years shipping high-throughput APIs, multi-tenant data platforms, enterprise RAG infrastructure, and distributed tracing.</p>
         </div>
-        <div class="telemetry-item">
-          <div class="telemetry-val">80%</div>
-          <div class="telemetry-lbl">LLM Overhead Slashed</div>
-          <div class="telemetry-sub">Gateway with semantic routing, RouteLLM tiering, Redis caching &amp; RBAC</div>
-        </div>
-        <div class="telemetry-item">
-          <div class="telemetry-val">&lt; 512MB</div>
-          <div class="telemetry-lbl">RAG RAM Footprint</div>
-          <div class="telemetry-sub">62.4% lower p95 latency, 5.6x throughput &amp; 97.8% Hit@10 across 55 queries (&lt;12 ms rerank)</div>
-        </div>
-        <div class="telemetry-item">
-          <div class="telemetry-val">100+</div>
-          <div class="telemetry-lbl">Dynamic Templates</div>
-          <div class="telemetry-sub">ASP.NET Core &amp; EF Core schema-mapped endpoints with multi-tenant JWT isolation</div>
+
+        <div class="exp-list">
+          <!-- Invendis -->
+          <article class="exp-row" id="exp-invendis">
+            <div class="exp-rail">
+              <div class="exp-period-wrap">
+                <span class="exp-period">Mar 2026 - Present</span>
+                <span class="pill-current">Current</span>
+              </div>
+              <div class="exp-org">Invendis</div>
+              <div class="exp-loc">Bangalore, India</div>
+              <div class="exp-kpi">
+                <span class="exp-kpi-val">77%</span>
+                <span class="exp-kpi-lbl">Reporting query latency cut</span>
+              </div>
+            </div>
+
+            <div class="exp-body">
+              <h3 class="exp-role">Software Development Engineer</h3>
+              <ul class="detail-list">
+                <li>
+                  <strong>Reporting engine optimization:</strong> Refactored a .NET/C# reporting API across 300+ MySQL tables and views using Dapper, composite indexes, and in-memory JSON caching, cutting 1,000+ row query latency from 6.5s to 1.5s.
+                </li>
+                <li>
+                  <strong>Dynamic schema mapping:</strong> Engineered multi-tenant REST endpoints in ASP.NET Core with EF Core, JSON-driven column aliasing, and JWT cookie auth for 100+ customizable report templates, eliminating per-ticket endpoint changes and reducing API support load.
+                </li>
+              </ul>
+              <p class="inline-stack">.NET Core · ASP.NET Core · C# · Dapper · EF Core · MySQL · JWT Auth · Multi-Tenant REST APIs</p>
+            </div>
+          </article>
+
+          <!-- Airrchip -->
+          <article class="exp-row" id="exp-airrchip">
+            <div class="exp-rail">
+              <div class="exp-period-wrap">
+                <span class="exp-period">Jul 2025 - Feb 2026</span>
+              </div>
+              <div class="exp-org">Airrchip</div>
+              <div class="exp-loc">Hybrid</div>
+              <div class="exp-kpi">
+                <span class="exp-kpi-val">80%</span>
+                <span class="exp-kpi-lbl">LLM token and compute cut</span>
+              </div>
+            </div>
+
+            <div class="exp-body">
+              <h3 class="exp-role">AI Developer</h3>
+              <ul class="detail-list">
+                <li>
+                  <strong>Enterprise RAG and streaming:</strong> Built and deployed a FastAPI RAG service on an Azure VM using Playwright ETL for JS-heavy webpages, context-aware chunking, LangChain, ChromaDB, Gemma embeddings, cross-encoder reranking, Gemini Flash preprocessing, and a GPT-4o WebSocket streaming layer delivering cited financial analytics.
+                </li>
+                <li>
+                  <strong>LLM gateway and compute optimization:</strong> Built an enterprise LLM gateway with semantic routing, RouteLLM model tiering, usage analytics, RBAC, and Redis caching to offload lightweight queries and serve cached responses, cutting token and compute overhead by up to 80%.
+                </li>
+              </ul>
+              <p class="inline-stack">Python · FastAPI · LangChain · ChromaDB · RouteLLM · Playwright · WebSockets · Redis · RBAC · Azure</p>
+            </div>
+          </article>
+
+          <!-- Medblocks -->
+          <article class="exp-row" id="exp-medblocks">
+            <div class="exp-rail">
+              <div class="exp-period-wrap">
+                <span class="exp-period">Jan 2025 - Jun 2025</span>
+              </div>
+              <div class="exp-org">Medblocks</div>
+              <div class="exp-loc">Bangalore, India</div>
+              <div class="exp-kpi">
+                <span class="exp-kpi-val">Tempo</span>
+                <span class="exp-kpi-lbl">End-to-end trace visibility</span>
+              </div>
+            </div>
+
+            <div class="exp-body">
+              <h3 class="exp-role">Data Engineering Intern</h3>
+              <ul class="detail-list">
+                <li>
+                  <strong>Clinical documentation automation:</strong> Engineered clinical pipelines in TypeScript, SvelteKit, and PostgreSQL combining speech-to-text, form auto-population, and FHIR/OpenEHR schema validation.
+                </li>
+                <li>
+                  <strong>Distributed observability:</strong> Instrumented Grafana Tempo distributed tracing across backend microservices to isolate slow parameterized endpoints, identify database bottlenecks, and improve system throughput.
+                </li>
+              </ul>
+              <p class="inline-stack">TypeScript · SvelteKit · PostgreSQL · Python · Microservices · Grafana Tempo · FHIR / OpenEHR</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ========================================================= Section: Experience (ScrollStack) -->
-    <section id="experience" class="stack-section">
-      <div class="stack-inner">
-        <div class="stack-header">
-          <div>
-            <span class="sec-tag">01 / EXPERIENCE</span>
-            <h2 class="sec-title">Professional Experience</h2>
-            <p class="sec-desc" style="margin-bottom: 0;">Production engineering impact across enterprise systems, distributed pipelines, and AI infrastructure.</p>
-          </div>
-
-          <div class="stack-progress" aria-hidden="true">
-            <div class="stack-progress-bar" id="expProgressBar"></div>
-          </div>
+    <!-- ========================================================= 4. Projects & Published Research (Open Editorial Rows) -->
+    <section class="section section--ruled" id="works" aria-labelledby="works-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="works-heading">Projects and research. <span class="muted">Systems, constrained RAG, AutoML, and edge ML.</span></h2>
+          <p class="sec-lead">Four open-source builds and peer-reviewed studies with reproducible benchmarks and production links.</p>
         </div>
 
-        <div class="stack-viewport">
-          <div class="stack-track" id="expStack">
-            <!-- Card 1: Invendis -->
-            <article class="border-glow-card exp-card" data-glow-color="188 95 65" data-border-radius="20" data-colors="#00f5ff,#38bdf8,#c084fc">
-              <span class="edge-light" aria-hidden="true"></span>
-              <div class="border-glow-inner">
-                <div>
-                  <div class="exp-card-top-tag">
-                    <span class="exp-num-badge">01 // ENTERPRISE BACKEND</span>
-                    <span class="exp-badge-current">Current Role</span>
-                  </div>
-                  <div class="exp-header">
-                    <div>
-                      <div class="exp-role">
-                        Software Development Engineer
-                        <span class="exp-company">@ Invendis</span>
-                      </div>
-                    </div>
-                    <div class="exp-meta">
-                      <span>Mar 2026 – Present</span>
-                      <span class="location">Bangalore, India</span>
-                    </div>
-                  </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All (4)</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">AI &amp; RAG</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="systems">Systems</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="research">Research</button>
+        </div>
 
-                  <ul class="exp-points">
-                    <li>
-                      <strong>Reporting Engine Optimization:</strong> Architected and refactored a <strong>.NET/C#</strong> reporting engine API across <strong>300+ MySQL tables/views</strong> using <strong>Dapper</strong>, <strong>composite indexes</strong>, and <strong>in-memory JSON caching</strong>, achieving a <strong>77% latency reduction</strong> (from <strong>6.5s to 1.5s</strong> on <strong>1,000+ row queries</strong>).
-                    </li>
-                    <li>
-                      <strong>Dynamic Schema Mapping:</strong> Engineered multi-tenant schema-mapping REST endpoints in <strong>ASP.NET Core</strong> with <strong>EF Core</strong>, <strong>JSON-driven column aliasing</strong>, and <strong>JWT cookie auth</strong> enabling customizable end-user report composition across <strong>100+ templates</strong> with strict multi-tenant isolation, eliminating manual per-ticket endpoint changes and cutting API support tickets.
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="exp-stack">
-                  <span class="work-pill">.NET Core</span>
-                  <span class="work-pill">ASP.NET Core</span>
-                  <span class="work-pill">C#</span>
-                  <span class="work-pill">Dapper</span>
-                  <span class="work-pill">EF Core</span>
-                  <span class="work-pill">MySQL</span>
-                  <span class="work-pill">JWT Auth</span>
-                  <span class="work-pill">Multi-Tenant Architecture</span>
-                  <span class="work-pill">REST APIs</span>
-                </div>
+        <div class="project-list" id="projectList">
+          <!-- Project 1: MarketMind -->
+          <article class="project-row" id="project-marketmind" data-category="ai">
+            <div class="project-main">
+              <div class="project-meta">
+                <span>AI &amp; Financial RAG</span>
+                <span>Sep 2026</span>
               </div>
-            </article>
-
-            <!-- Card 2: Airrchip -->
-            <article class="border-glow-card exp-card" data-glow-color="265 90 75" data-border-radius="20" data-colors="#a855f7,#c084fc,#00f5ff">
-              <span class="edge-light" aria-hidden="true"></span>
-              <div class="border-glow-inner">
-                <div>
-                  <div class="exp-card-top-tag">
-                    <span class="exp-num-badge">02 // AI &amp; LLM SYSTEMS</span>
-                  </div>
-                  <div class="exp-header">
-                    <div>
-                      <div class="exp-role">
-                        AI Developer
-                        <span class="exp-company">@ Airrchip</span>
-                      </div>
-                    </div>
-                    <div class="exp-meta">
-                      <span>Jul 2025 – Feb 2026</span>
-                      <span class="location">Hybrid</span>
-                    </div>
-                  </div>
-
-                  <ul class="exp-points">
-                    <li>
-                      <strong>Enterprise RAG &amp; Streaming:</strong> Built and deployed a <strong>FastAPI</strong> enterprise RAG service on an <strong>Azure VM</strong> using <strong>Playwright ETL</strong> for JS-heavy webpages, context-aware chunking, <strong>LangChain</strong>, <strong>ChromaDB</strong>, <strong>Gemma embeddings</strong>, <strong>cross-encoder reranking</strong>, <strong>Gemini Flash</strong> preprocessing, and a real-time <strong>GPT-4o WebSocket streaming</strong> layer delivering cited financial analytics.
-                    </li>
-                    <li>
-                      <strong>LLM Gateway &amp; Compute Optimization:</strong> Engineered an enterprise LLM Gateway with <strong>semantic routing</strong>, <strong>RouteLLM tiering</strong>, usage analytics, <strong>RBAC</strong>, and <strong>Redis caching</strong> to offload lightweight queries and serve cached responses, slashing token and compute overhead by <strong>up to 80%</strong>.
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="exp-stack">
-                  <span class="work-pill">Python</span>
-                  <span class="work-pill">FastAPI</span>
-                  <span class="work-pill">LangChain</span>
-                  <span class="work-pill">ChromaDB</span>
-                  <span class="work-pill">RouteLLM</span>
-                  <span class="work-pill">Playwright</span>
-                  <span class="work-pill">WebSockets</span>
-                  <span class="work-pill">Redis</span>
-                  <span class="work-pill">RBAC</span>
-                  <span class="work-pill">Azure</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Card 3: Medblocks -->
-            <article class="border-glow-card exp-card" data-glow-color="195 90 65" data-border-radius="20" data-colors="#00f5ff,#38bdf8,#818cf8">
-              <span class="edge-light" aria-hidden="true"></span>
-              <div class="border-glow-inner">
-                <div>
-                  <div class="exp-card-top-tag">
-                    <span class="exp-num-badge">03 // DATA &amp; OBSERVABILITY</span>
-                  </div>
-                  <div class="exp-header">
-                    <div>
-                      <div class="exp-role">
-                        Data Engineering Intern
-                        <span class="exp-company">@ Medblocks</span>
-                      </div>
-                    </div>
-                    <div class="exp-meta">
-                      <span>Jan 2025 – Jun 2025</span>
-                      <span class="location">Bangalore, India</span>
-                    </div>
-                  </div>
-
-                  <ul class="exp-points">
-                    <li>
-                      <strong>Clinical Documentation Automation:</strong> Engineered clinical documentation automation pipelines in <strong>TypeScript</strong>, <strong>SvelteKit</strong>, and <strong>PostgreSQL</strong> incorporating speech-to-text, form auto-population, and <strong>FHIR/OpenEHR schema validation</strong> logic.
-                    </li>
-                    <li>
-                      <strong>Distributed Observability:</strong> Instrumented <strong>Grafana Tempo</strong> distributed tracing across backend microservices to isolate slow parameterized endpoints, pinpoint database query bottlenecks, and optimize system throughput.
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="exp-stack">
-                  <span class="work-pill">TypeScript</span>
-                  <span class="work-pill">SvelteKit</span>
-                  <span class="work-pill">PostgreSQL</span>
-                  <span class="work-pill">Python</span>
-                  <span class="work-pill">Microservices</span>
-                  <span class="work-pill">Grafana Tempo</span>
-                  <span class="work-pill">Distributed Tracing</span>
-                  <span class="work-pill">FHIR / OpenEHR</span>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= Section: Projects & Research (ScrollStack) -->
-    <section id="works" class="stack-section">
-      <div class="stack-inner">
-        <div class="stack-header">
-          <div>
-            <span class="sec-tag">02 / PROJECTS</span>
-            <h2 class="sec-title">Projects &amp; Published Research</h2>
-            <p class="sec-desc" style="margin-bottom: 0;">Peer-to-peer systems, constrained RAG engines, distributed AutoML packages, and published sequence telemetry.</p>
-          </div>
-
-          <div class="stack-progress" aria-hidden="true">
-            <div class="stack-progress-bar" id="worksProgressBar"></div>
-          </div>
-        </div>
-
-        <div class="stack-viewport">
-          <div class="stack-track" id="worksStack">
-            <!-- Project 1: FLint -->
-            <article class="border-glow-card work-card" data-glow-color="265 90 75" data-border-radius="20" data-colors="#a855f7,#c084fc,#00f5ff">
-              <span class="edge-light" aria-hidden="true"></span>
-              <div class="border-glow-inner">
-                <div>
-                  <div class="work-meta-row">
-                    <span class="work-tag">01 // PEER-TO-PEER · AUDIO CORE</span>
-                    <span class="work-date">Aug 2026</span>
-                  </div>
-                  <h3>FLint: P2P Version Control for DAWs</h3>
-                  <p class="work-desc">
-                    Hybrid VST3 audio plugin engineered in C++, communicating with an asynchronous Node.js sidecar service for robust inter-process communication.
-                  </p>
-                  <ul class="work-bullets">
-                    <li>Built a hybrid VST3 audio plugin in C++ and JUCE communicating with an asynchronous Node.js sidecar service via local inter-process communication (IPC).</li>
-                    <li>Implemented decentralized peer-to-peer project synchronization using distributed feeds and swarm discovery for low-latency collaboration.</li>
-                  </ul>
-                </div>
-                <div class="work-footer">
-                  <div class="work-links">
-                    <a href="https://github.com/shrihari808/FLint" target="_blank" rel="noopener" class="specular-button specular-button--sm work-link-btn primary" data-radius="8" data-tint="#00f5ff" data-tint-opacity="0.1" data-line-color="#00f5ff">
-                      <canvas class="specular-button__light" aria-hidden="true"></canvas>
-                      <span class="specular-button__label">GitHub Repository ↗</span>
-                    </a>
-                  </div>
-                  <div class="work-stack">
-                    <span class="work-pill">C++</span>
-                    <span class="work-pill">JUCE</span>
-                    <span class="work-pill">Node.js</span>
-                    <span class="work-pill">VST3</span>
-                    <span class="work-pill">P2P Protocols</span>
-                    <span class="work-pill">Sidecar IPC</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 2: MarketMind -->
-            <article class="border-glow-card work-card" data-glow-color="188 95 65" data-border-radius="20" data-colors="#00f5ff,#38bdf8,#818cf8">
-              <span class="edge-light" aria-hidden="true"></span>
-              <div class="border-glow-inner">
-                <div>
-                  <div class="work-meta-row">
-                    <span class="work-tag">02 // FINANCIAL AI · REAL-TIME RAG</span>
-                    <span class="work-date">Sep 2026</span>
-                  </div>
-                  <h3>MarketMind: Market Analytics RAG Engine</h3>
-                  <p class="work-desc">
-                    Lightweight multi-source RAG engine in FastAPI and LanceDB with bounded-freshness reranking, httpx connection pooling, and TTL caching, operating strictly under &lt;512MB RAM on live market data.
-                  </p>
-                  <ul class="work-bullets">
-                    <li>Engineered a <strong>FastAPI</strong>, <strong>LanceDB</strong>, and <strong>React/TypeScript SSE</strong> RAG engine under <strong>&lt;512MB RAM</strong> with <strong>httpx pooling</strong>, <strong>3s tail timeouts</strong>, and <strong>AsyncTTLCache</strong>; cut <strong>Postman 3-VU p95 latency 62.4%</strong> (<strong>8.2s → 3.1s</strong>) and raised throughput <strong>5.6x</strong> (<strong>2.63 req/s</strong>, <strong>0% errors</strong> across 179 requests).</li>
-                    <li>Benchmarked two-stage <strong>BM25 + freshness reranking</strong> (<strong>&lt;12 ms p95</strong>) on <strong>55 stratified queries</strong> (<strong>157 articles</strong>, <strong>580 passages</strong>), achieving <strong>97.8% Hit@10</strong>, <strong>100% adversarial guardrail accuracy</strong> (55/55), <strong>82.9% Gemini-judge citation faithfulness</strong> (146 claims), and <strong>44 passing PyTest tests</strong>.</li>
-                  </ul>
-                </div>
-                <div class="work-footer">
-                  <div class="work-links">
-                    <a href="https://market-mind-api.vercel.app" target="_blank" rel="noopener" class="specular-button specular-button--sm work-link-btn primary" data-radius="8" data-tint="#00f5ff" data-tint-opacity="0.1" data-line-color="#00f5ff">
-                      <canvas class="specular-button__light" aria-hidden="true"></canvas>
-                      <span class="specular-button__label">Live Platform ↗</span>
-                    </a>
-                    <a href="https://github.com/shrihari808/MarketMind-API" target="_blank" rel="noopener" class="specular-button specular-button--sm work-link-btn" data-radius="8" data-tint="#ffffff" data-tint-opacity="0.04" data-line-color="#94a3b8">
-                      <canvas class="specular-button__light" aria-hidden="true"></canvas>
-                      <span class="specular-button__label">API Source ↗</span>
-                    </a>
-                  </div>
-                  <div class="work-stack">
-                    <span class="work-pill">FastAPI</span>
-                    <span class="work-pill">LanceDB</span>
-                    <span class="work-pill">Gemini API</span>
-                    <span class="work-pill">React</span>
-                    <span class="work-pill">TypeScript</span>
-                    <span class="work-pill">SSE Streaming</span>
-                    <span class="work-pill">Trafilatura</span>
-                    <span class="work-pill">PyTest</span>
-                    <span class="work-pill">Postman</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 3: Packaged AutoML Engine -->
-            <article class="border-glow-card work-card" data-glow-color="40 85 75" data-border-radius="20" data-colors="#38bdf8,#00f5ff,#f472b6">
-              <span class="edge-light" aria-hidden="true"></span>
-              <div class="border-glow-inner">
-                <div>
-                  <div class="work-meta-row">
-                    <span class="work-tag">03 // ML INFRASTRUCTURE · PYPI</span>
-                    <span class="work-date">Sep 2024</span>
-                  </div>
-                  <h3>Packaged AutoML Engine</h3>
-                  <p class="work-desc">
-                    Automated model selection package benchmarking linear, tree, and gradient boosting estimators via cross-validation with an intuitive low-code API.
-                  </p>
-                  <ul class="work-bullets">
-                    <li>Engineered automated model selection package benchmarking linear, tree, and gradient boosting estimators via cross-validation.</li>
-                    <li>Shipped production-ready PyPI builds featuring dependency isolation, structured entry points, and low-code training API.</li>
-                  </ul>
-                </div>
-                <div class="work-footer">
-                  <div class="work-links">
-                    <a href="https://pypi.org/project/curdrice-v2/" target="_blank" rel="noopener" class="specular-button specular-button--sm work-link-btn primary" data-radius="8" data-tint="#00f5ff" data-tint-opacity="0.1" data-line-color="#00f5ff">
-                      <canvas class="specular-button__light" aria-hidden="true"></canvas>
-                      <span class="specular-button__label">PyPI Release ↗</span>
-                    </a>
-                    <a href="https://github.com/shrihari808/curdrice-auto-ml" target="_blank" rel="noopener" class="specular-button specular-button--sm work-link-btn" data-radius="8" data-tint="#ffffff" data-tint-opacity="0.04" data-line-color="#94a3b8">
-                      <canvas class="specular-button__light" aria-hidden="true"></canvas>
-                      <span class="specular-button__label">GitHub ↗</span>
-                    </a>
-                  </div>
-                  <div class="work-stack">
-                    <span class="work-pill">Python</span>
-                    <span class="work-pill">Scikit-Learn</span>
-                    <span class="work-pill">PyPI Package</span>
-                    <span class="work-pill">AutoML</span>
-                    <span class="work-pill">Cross-Validation</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 4: Research Publication -->
-            <article class="border-glow-card work-card" data-glow-color="265 90 75" data-border-radius="20" data-colors="#a855f7,#c084fc,#00f5ff">
-              <span class="edge-light" aria-hidden="true"></span>
-              <div class="border-glow-inner">
-                <div>
-                  <div class="work-meta-row">
-                    <span class="work-tag">04 // PEER-REVIEWED PUBLICATION</span>
-                    <span class="work-date">MDPI Sensors</span>
-                  </div>
-                  <h3>Regional Ground-Based IoT Solar Irradiance Monitoring</h3>
-                  <p class="work-desc">
-                    Peer-reviewed study evaluating solar irradiance across India and Serbia across three terrains against NASA POWER IoT telemetry using deep sequence models and edge-cloud bias correction.
-                  </p>
-                  <ul class="work-bullets">
-                    <li>Analyzed <strong>26,145 daytime records</strong> across three terrains against <strong>NASA POWER</strong> data, training <strong>25 regression and deep sequence models</strong> (TCN-LSTMs, CNN-GRUs, GNNs) achieving <strong>XGBoost R² = 0.998</strong> and <strong>TCN-GNN R² = 0.968</strong>, alongside Modified MissForest and Bidirectional RNN imputation algorithms outperforming classical baselines under sparse sensor data.</li>
-                    <li>Compiled <strong>quantized bias-correction models onto ESP32 microcontrollers</strong> in an edge-cloud partition, achieving <strong>46.3 µs inference in 11.1 kB flash</strong> (gradient-boosted) and <strong>138.1 µs in 3.0 kB flash</strong> (INT8 neural net).</li>
-                  </ul>
-                </div>
-                <div class="work-footer">
-                  <div class="work-links">
-                    <a href="https://doi.org/10.3390/s26185781" target="_blank" rel="noopener" class="specular-button specular-button--sm work-link-btn primary" data-radius="8" data-tint="#00f5ff" data-tint-opacity="0.1" data-line-color="#00f5ff">
-                      <canvas class="specular-button__light" aria-hidden="true"></canvas>
-                      <span class="specular-button__label">MDPI Sensors Paper (DOI) ↗</span>
-                    </a>
-                  </div>
-                  <div class="work-stack">
-                    <span class="work-pill">Deep Sequence Models</span>
-                    <span class="work-pill">TCN-GNN / XGBoost</span>
-                    <span class="work-pill">ESP32 INT8 Edge</span>
-                    <span class="work-pill">NASA POWER IoT</span>
-                    <span class="work-pill">Bi-RNN Imputation</span>
-                  </div>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= Section: Tech Arsenal -->
-    <section id="arsenal">
-      <div class="sec-header">
-        <span class="sec-tag">03 / SKILLS</span>
-        <h2 class="sec-title">Technical Skills</h2>
-        <p class="sec-desc">Languages, frameworks, and tools I use day to day.</p>
-      </div>
-
-      <div class="arsenal-box">
-        <div class="arsenal-row">
-          <div class="arsenal-domain">Languages</div>
-          <div class="arsenal-techs">
-            <span class="tech-item">Python</span>
-            <span class="tech-item">C#</span>
-            <span class="tech-item">TypeScript</span>
-            <span class="tech-item">SQL</span>
-            <span class="tech-item">C++</span>
-            <span class="tech-item">Java</span>
-            <span class="tech-item">Go</span>
-            <span class="tech-item">JavaScript</span>
-          </div>
-        </div>
-
-        <div class="arsenal-row">
-          <div class="arsenal-domain">Backend &amp; APIs</div>
-          <div class="arsenal-techs">
-            <span class="tech-item">.NET Core</span>
-            <span class="tech-item">ASP.NET</span>
-            <span class="tech-item">Dapper</span>
-            <span class="tech-item">EF Core</span>
-            <span class="tech-item">FastAPI</span>
-            <span class="tech-item">Flask</span>
-            <span class="tech-item">Spring Boot</span>
-            <span class="tech-item">REST APIs</span>
-            <span class="tech-item">Microservices</span>
-            <span class="tech-item">WebSockets</span>
-          </div>
-        </div>
-
-        <div class="arsenal-row">
-          <div class="arsenal-domain">AI &amp; LLM Systems</div>
-          <div class="arsenal-techs">
-            <span class="tech-item">RAG Pipelines</span>
-            <span class="tech-item">LangChain</span>
-            <span class="tech-item">LangGraph</span>
-            <span class="tech-item">ChromaDB</span>
-            <span class="tech-item">LanceDB</span>
-            <span class="tech-item">RouteLLM</span>
-            <span class="tech-item">Gemini API</span>
-            <span class="tech-item">LLM Evals</span>
-            <span class="tech-item">PyTorch</span>
-            <span class="tech-item">TensorFlow</span>
-            <span class="tech-item">Hugging Face</span>
-          </div>
-        </div>
-
-        <div class="arsenal-row">
-          <div class="arsenal-domain">Databases, Cloud &amp; Observability</div>
-          <div class="arsenal-techs">
-            <span class="tech-item">PostgreSQL</span>
-            <span class="tech-item">MySQL</span>
-            <span class="tech-item">Redis</span>
-            <span class="tech-item">Grafana Tempo</span>
-            <span class="tech-item">AWS</span>
-            <span class="tech-item">Azure</span>
-            <span class="tech-item">Docker</span>
-            <span class="tech-item">Linux</span>
-            <span class="tech-item">CI/CD (GitHub Actions)</span>
-          </div>
-        </div>
-
-        <div class="arsenal-row">
-          <div class="arsenal-domain">Developer Tools &amp; QA</div>
-          <div class="arsenal-techs">
-            <span class="tech-item">Git</span>
-            <span class="tech-item">Postman</span>
-            <span class="tech-item">PyTest</span>
-            <span class="tech-item">Playwright</span>
-            <span class="tech-item">Claude Code</span>
-            <span class="tech-item">GeminiCLI</span>
-          </div>
-        </div>
-
-        <div class="arsenal-row">
-          <div class="arsenal-domain">Domains</div>
-          <div class="arsenal-techs">
-            <span class="tech-item">Distributed Backends</span>
-            <span class="tech-item">Machine Learning</span>
-            <span class="tech-item">Deep Learning</span>
-            <span class="tech-item">Computer Vision</span>
-            <span class="tech-item">NLP</span>
-            <span class="tech-item">Data Engineering</span>
-            <span class="tech-item">Full Stack Web</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= Section: Education & Certifications -->
-    <section id="credentials">
-      <div class="sec-header">
-        <span class="sec-tag">04 / CREDENTIALS</span>
-        <h2 class="sec-title">Education &amp; Certifications</h2>
-        <p class="sec-desc">Academic foundation in computer systems and professional cloud &amp; AI specializations.</p>
-      </div>
-
-      <div class="cred-grid">
-        <!-- Card 1: Education -->
-        <article class="border-glow-card cred-card" data-glow-color="195 90 65" data-border-radius="16" data-colors="#38bdf8,#00f5ff,#818cf8">
-          <span class="edge-light" aria-hidden="true"></span>
-          <div class="border-glow-inner">
-            <div>
-              <div class="cred-tag">ACADEMIC FOUNDATION</div>
-              <h3 class="cred-institution">Vellore Institute of Technology</h3>
-              <p class="cred-degree">
-                B.Tech in Computer Science &amp; Engineering with Business Systems
+              <h3 class="project-title">MarketMind: Market Analytics RAG Engine</h3>
+              <p class="project-summary">
+                Multi-source retrieval engine built in FastAPI and LanceDB with bounded-freshness reranking, httpx pooling, and AsyncTTLCache under a strict 512 MB RAM ceiling.
               </p>
-              <p style="font-size: 13.5px; color: var(--text-dim); line-height: 1.6; margin-bottom: 20px;">
-                Comprehensive curriculum spanning distributed computing, operating systems, advanced database engineering, and software architectures.
-              </p>
-            </div>
-            <div class="cred-meta-row">
-              <span>Sep 2021 – Jul 2025 · Vellore, India</span>
-              <span class="cred-score">CGPA: 8.05 / 10.0</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2: Certifications -->
-        <article class="border-glow-card cred-card" data-glow-color="265 90 75" data-border-radius="16" data-colors="#a855f7,#c084fc,#00f5ff">
-          <span class="edge-light" aria-hidden="true"></span>
-          <div class="border-glow-inner">
-            <div>
-              <div class="cred-tag">PROFESSIONAL ACCREDITATIONS</div>
-              <div style="display: flex; flex-direction: column; gap: 10px;">
-                <div class="cert-item">
-                  <span class="cert-name">Agentic AI &amp; Product Management</span>
-                  <span class="cert-org">IIT-Patna (i-Hub)</span>
-                </div>
-                <div class="cert-item">
-                  <span class="cert-name">AWS Certified Cloud Practitioner</span>
-                  <span class="cert-org">Amazon Web Services</span>
-                </div>
-                <div class="cert-item">
-                  <span class="cert-name">Azure Administrator</span>
-                  <span class="cert-org">Microsoft</span>
-                </div>
+              <ul class="detail-list">
+                <li>
+                  <strong>Throughput and latency:</strong> Cut Postman 3-VU p95 latency 62.4% (8.2s to 3.1s) and raised throughput 5.6x to 2.63 req/s with 0% errors across 179 requests using httpx pooling, 3s tail timeouts, and React/TypeScript SSE streaming.
+                </li>
+                <li>
+                  <strong>Evaluation harness:</strong> Benchmarked two-stage BM25 + freshness reranking (&lt;12 ms p95) on 55 stratified queries (157 articles, 580 passages), reaching 97.8% Hit@10, 100% adversarial guardrail accuracy (55/55), 82.9% Gemini-judge citation faithfulness across 146 claims, and 44 passing PyTest tests.
+                </li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://market-mind-api.vercel.app" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Open live platform</a>
+                <a href="https://github.com/shrihari808/MarketMind-API" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View API source</a>
               </div>
             </div>
-            <div class="cred-meta-row">
-              <span>Verified Credentials</span>
+
+            <aside class="project-spec" aria-label="MarketMind benchmarks and stack">
+              <dl class="spec-metrics">
+                <div>
+                  <dt>p95 latency cut</dt>
+                  <dd>62.4%</dd>
+                </div>
+                <div>
+                  <dt>Hit@10 (55 q)</dt>
+                  <dd>97.8%</dd>
+                </div>
+                <div>
+                  <dt>RAM ceiling</dt>
+                  <dd>&lt;512 MB</dd>
+                </div>
+                <div>
+                  <dt>Rerank p95</dt>
+                  <dd>&lt;12 ms</dd>
+                </div>
+              </dl>
+              <div class="spec-icons" aria-label="Key technologies">
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/fastapi.svg" alt="" width="14" height="14">FastAPI</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/googlegemini.svg" alt="" width="14" height="14">Gemini API</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/react.svg" alt="" width="14" height="14">React</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/typescript.svg" alt="" width="14" height="14">TypeScript</span>
+                <span class="spec-chip">LanceDB</span>
+                <span class="spec-chip">SSE Streaming</span>
+                <span class="spec-chip">Trafilatura</span>
+                <span class="spec-chip">PyTest</span>
+                <span class="spec-chip">Postman</span>
+              </div>
+            </aside>
+          </article>
+
+          <!-- Project 2: FLint -->
+          <article class="project-row" id="project-flint" data-category="systems">
+            <div class="project-main">
+              <div class="project-meta">
+                <span>Systems &amp; Audio Core</span>
+                <span>Aug 2026</span>
+              </div>
+              <h3 class="project-title">FLint: P2P Version Control for DAWs</h3>
+              <p class="project-summary">
+                Hybrid VST3 audio plugin engineered in C++ and JUCE paired with an asynchronous Node.js sidecar service for decentralized project synchronization.
+              </p>
+              <ul class="detail-list">
+                <li>
+                  <strong>Sidecar IPC architecture:</strong> Decoupled real-time DSP audio threads in C++/JUCE from network I/O by routing sync commands over local inter-process communication to an asynchronous Node.js sidecar.
+                </li>
+                <li>
+                  <strong>Decentralized collaboration:</strong> Implemented peer-to-peer project state sync using distributed append-only feeds and swarm discovery for low-latency producer collaboration without a central server.
+                </li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://github.com/shrihari808/FLint" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View repository</a>
+              </div>
             </div>
-          </div>
-        </article>
+
+            <aside class="project-spec" aria-label="FLint architecture and stack">
+              <dl class="spec-metrics">
+                <div>
+                  <dt>Plugin target</dt>
+                  <dd>VST3</dd>
+                </div>
+                <div>
+                  <dt>Sync model</dt>
+                  <dd>P2P Swarm</dd>
+                </div>
+                <div>
+                  <dt>Bridge</dt>
+                  <dd>Local IPC</dd>
+                </div>
+                <div>
+                  <dt>Runtime</dt>
+                  <dd>C++ / Node</dd>
+                </div>
+              </dl>
+              <div class="spec-icons" aria-label="Key technologies">
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/cplusplus.svg" alt="" width="14" height="14">C++</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/nodedotjs.svg" alt="" width="14" height="14">Node.js</span>
+                <span class="spec-chip">JUCE</span>
+                <span class="spec-chip">VST3</span>
+                <span class="spec-chip">P2P Protocols</span>
+                <span class="spec-chip">Sidecar IPC</span>
+              </div>
+            </aside>
+          </article>
+
+          <!-- Project 3: Research Publication -->
+          <article class="project-row" id="project-solar" data-category="research">
+            <div class="project-main">
+              <div class="project-meta">
+                <span>Peer-Reviewed Publication</span>
+                <span>MDPI Sensors</span>
+              </div>
+              <h3 class="project-title">Regional Ground-Based IoT Solar Irradiance Monitoring</h3>
+              <p class="project-summary">
+                Peer-reviewed study benchmarking solar irradiance across India and Serbia against NASA POWER satellite telemetry using deep sequence models and microcontroller edge bias correction.
+              </p>
+              <ul class="detail-list">
+                <li>
+                  <strong>Sequence modeling and imputation:</strong> Analyzed 26,145 daytime records across three terrains against NASA POWER data, training 25 regression and deep sequence models (TCN-LSTMs, CNN-GRUs, GNNs) reaching XGBoost R² = 0.998 and TCN-GNN R² = 0.968, plus Modified MissForest and Bi-RNN imputation under sparse sensor conditions.
+                </li>
+                <li>
+                  <strong>ESP32 edge deployment:</strong> Compiled quantized bias-correction models onto ESP32 microcontrollers in an edge-cloud partition, achieving 46.3 µs inference in 11.1 kB flash (gradient-boosted) and 138.1 µs in 3.0 kB flash (INT8 neural net).
+                </li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://doi.org/10.3390/s26185781" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Read paper (DOI)</a>
+              </div>
+            </div>
+
+            <aside class="project-spec" aria-label="Publication benchmarks and stack">
+              <dl class="spec-metrics">
+                <div>
+                  <dt>XGBoost R²</dt>
+                  <dd>0.998</dd>
+                </div>
+                <div>
+                  <dt>TCN-GNN R²</dt>
+                  <dd>0.968</dd>
+                </div>
+                <div>
+                  <dt>ESP32 latency</dt>
+                  <dd>46.3 µs</dd>
+                </div>
+                <div>
+                  <dt>INT8 flash</dt>
+                  <dd>3.0 kB</dd>
+                </div>
+              </dl>
+              <div class="spec-icons" aria-label="Key technologies">
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/pytorch.svg" alt="" width="14" height="14">Deep Sequence</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/espressif.svg" alt="" width="14" height="14">ESP32 INT8</span>
+                <span class="spec-chip">TCN-GNN</span>
+                <span class="spec-chip">XGBoost</span>
+                <span class="spec-chip">NASA POWER IoT</span>
+                <span class="spec-chip">Bi-RNN Imputation</span>
+              </div>
+            </aside>
+          </article>
+
+          <!-- Project 4: Packaged AutoML Engine -->
+          <article class="project-row" id="project-automl" data-category="ai">
+            <div class="project-main">
+              <div class="project-meta">
+                <span>ML Infrastructure · PyPI</span>
+                <span>Sep 2024</span>
+              </div>
+              <h3 class="project-title">Packaged AutoML Engine (curdrice-v2)</h3>
+              <p class="project-summary">
+                Published Python package automating cross-validated model selection across linear, tree, and gradient boosting estimators behind a concise low-code training interface.
+              </p>
+              <ul class="detail-list">
+                <li>
+                  <strong>Automated benchmarking:</strong> Built a unified evaluation pipeline comparing linear, tree-based, and gradient boosting estimators via structured cross-validation.
+                </li>
+                <li>
+                  <strong>Distribution packaging:</strong> Shipped installable PyPI releases with dependency isolation, clean CLI/library entry points, and reproducible model selection defaults.
+                </li>
+              </ul>
+              <div class="project-actions">
+                <a href="https://pypi.org/project/curdrice-v2/" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View PyPI release</a>
+                <a href="https://github.com/shrihari808/curdrice-auto-ml" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View repository</a>
+              </div>
+            </div>
+
+            <aside class="project-spec" aria-label="AutoML engine stack">
+              <dl class="spec-metrics">
+                <div>
+                  <dt>Registry</dt>
+                  <dd>PyPI</dd>
+                </div>
+                <div>
+                  <dt>Validation</dt>
+                  <dd>K-Fold CV</dd>
+                </div>
+                <div>
+                  <dt>Estimators</dt>
+                  <dd>3 Families</dd>
+                </div>
+                <div>
+                  <dt>Interface</dt>
+                  <dd>Low-Code</dd>
+                </div>
+              </dl>
+              <div class="spec-icons" aria-label="Key technologies">
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/python.svg" alt="" width="14" height="14">Python</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/scikitlearn.svg" alt="" width="14" height="14">Scikit-Learn</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/pypi.svg" alt="" width="14" height="14">PyPI Package</span>
+                <span class="spec-chip">AutoML</span>
+                <span class="spec-chip">Cross-Validation</span>
+              </div>
+            </aside>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ========================================================= Section: Contact -->
-    <section id="contact">
-      <div class="sec-header">
-        <span class="sec-tag">05 / CONTACT</span>
-        <h2 class="sec-title">Get in Touch</h2>
-        <p class="sec-desc">Open to backend, distributed systems, and AI infrastructure roles.</p>
-      </div>
+    <!-- ========================================================= 5. Technical Stack (Dark Contrast Band) -->
+    <section class="section section--dark" id="arsenal" aria-labelledby="arsenal-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="arsenal-heading">Technical stack. <span class="muted">Languages, runtimes, and infrastructure used day to day.</span></h2>
+          <p class="sec-lead">Production tooling spanning backend services, retrieval pipelines, relational and vector stores, and cloud observability.</p>
+        </div>
 
-      <div class="contact-card-grid">
-        <a href="mailto:kshrihari0611@gmail.com" class="border-glow-card contact-channel-card" draggable="false" data-glow-color="188 95 65" data-border-radius="16" data-colors="#00f5ff,#38bdf8,#c084fc">
-          <span class="edge-light" aria-hidden="true"></span>
-          <div class="border-glow-inner">
-            <div class="contact-card-header">
-              <span class="contact-badge">EMAIL</span>
-              <span class="contact-arrow">↗</span>
+        <div class="skills-grid">
+          <div class="skill-col">
+            <div class="skill-col-head">
+              <h3>Languages</h3>
+              <div class="skill-icons" aria-hidden="true">
+                <img class="ic ic-16" src="/icons/python.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/typescript.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/cplusplus.svg" alt="" width="16" height="16">
+              </div>
             </div>
-            <div class="contact-card-title">kshrihari0611@gmail.com</div>
-            <p class="contact-card-sub">Best way to reach me about engineering roles, collaborations, or system design.</p>
+            <p class="skill-items">Python, C#, TypeScript, SQL, C++, Java, Go, JavaScript</p>
           </div>
-        </a>
 
-        <a href="https://linkedin.com/in/kshrihari0611" target="_blank" rel="noopener" class="border-glow-card contact-channel-card" draggable="false" data-glow-color="205 95 70" data-border-radius="16" data-colors="#38bdf8,#00f5ff,#818cf8">
-          <span class="edge-light" aria-hidden="true"></span>
-          <div class="border-glow-inner">
-            <div class="contact-card-header">
-              <span class="contact-badge">LINKEDIN</span>
-              <span class="contact-arrow">↗</span>
+          <div class="skill-col">
+            <div class="skill-col-head">
+              <h3>Backend and APIs</h3>
+              <div class="skill-icons" aria-hidden="true">
+                <img class="ic ic-16 ic-lift" src="/icons/dotnet.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/fastapi.svg" alt="" width="16" height="16">
+              </div>
             </div>
-            <div class="contact-card-title">LinkedIn Profile</div>
-            <p class="contact-card-sub">Work history, recommendations, and direct messages.</p>
+            <p class="skill-items">.NET Core, ASP.NET, Dapper, EF Core, FastAPI, Flask, Spring Boot, REST APIs, Microservices, WebSockets</p>
           </div>
-        </a>
 
-        <a href="https://github.com/shrihari808" target="_blank" rel="noopener" class="border-glow-card contact-channel-card" draggable="false" data-glow-color="265 90 75" data-border-radius="16" data-colors="#a855f7,#c084fc,#00f5ff">
-          <span class="edge-light" aria-hidden="true"></span>
-          <div class="border-glow-inner">
-            <div class="contact-card-header">
-              <span class="contact-badge">GITHUB</span>
-              <span class="contact-arrow">↗</span>
+          <div class="skill-col">
+            <div class="skill-col-head">
+              <h3>AI and LLM systems</h3>
+              <div class="skill-icons" aria-hidden="true">
+                <img class="ic ic-16 ic-inv" src="/icons/langchain.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/googlegemini.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/pytorch.svg" alt="" width="16" height="16">
+              </div>
             </div>
-            <div class="contact-card-title">github.com/shrihari808</div>
-            <p class="contact-card-sub">Explore source repositories, C++ audio engines, PyPI packages, and distributed systems experiments. I keep trying random projects across various tech stacks :P</p>
+            <p class="skill-items">RAG Pipelines, LangChain, LangGraph, ChromaDB, LanceDB, RouteLLM, Gemini API, LLM Evals, PyTorch, TensorFlow, Hugging Face</p>
           </div>
-        </a>
 
-        <a href="https://leetcode.com/u/kshrihari0611/" target="_blank" rel="noopener" class="border-glow-card contact-channel-card" draggable="false" data-glow-color="40 85 75" data-border-radius="16" data-colors="#38bdf8,#00f5ff,#f472b6">
-          <span class="edge-light" aria-hidden="true"></span>
-          <div class="border-glow-inner">
-            <div class="contact-card-header">
-              <span class="contact-badge">LEETCODE</span>
-              <span class="contact-arrow">↗</span>
+          <div class="skill-col">
+            <div class="skill-col-head">
+              <h3>Databases, cloud, and observability</h3>
+              <div class="skill-icons" aria-hidden="true">
+                <img class="ic ic-16 ic-lift" src="/icons/postgresql.svg" alt="" width="16" height="16">
+                <img class="ic ic-16 ic-lift" src="/icons/mysql.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/redis.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/docker.svg" alt="" width="16" height="16">
+                <img class="ic ic-16" src="/icons/grafana.svg" alt="" width="16" height="16">
+              </div>
             </div>
-            <div class="contact-card-title">LeetCode Solutions</div>
-            <p class="contact-card-sub">Data structures and algorithms practice.</p>
+            <p class="skill-items">PostgreSQL, MySQL, Redis, Grafana Tempo, AWS, Azure, Docker, Linux, CI/CD (GitHub Actions)</p>
           </div>
-        </a>
+
+          <div class="skill-col">
+            <div class="skill-col-head">
+              <h3>Developer tools and QA</h3>
+              <div class="skill-icons" aria-hidden="true">
+                <img class="ic ic-16 ic-inv" src="/icons/github.svg" alt="" width="16" height="16">
+              </div>
+            </div>
+            <p class="skill-items">Git, Postman, PyTest, Playwright, Claude Code, GeminiCLI</p>
+          </div>
+
+          <div class="skill-col">
+            <div class="skill-col-head">
+              <h3>Core domains</h3>
+            </div>
+            <p class="skill-items">Distributed Backends, Machine Learning, Deep Learning, Computer Vision, NLP, Data Engineering, Full Stack Web</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-      <div>© 2026 SHRIHARI KULKARNI · BACKEND &amp; APPLIED AI ENGINEER</div>
-      <div>BANGALORE, INDIA</div>
-    </footer>
+    <!-- ========================================================= 6. Education & Certifications -->
+    <section class="section" id="credentials" aria-labelledby="credentials-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="credentials-heading">Education and credentials. <span class="muted">Computer systems foundation and cloud certifications.</span></h2>
+        </div>
 
+        <div class="cred-split">
+          <div class="cred-edu">
+            <span class="cred-sub">Degree</span>
+            <h3>Vellore Institute of Technology</h3>
+            <p class="cred-degree">B.Tech in Computer Science and Engineering with Business Systems</p>
+            <p class="cred-notes">Coursework across distributed computing, operating systems, database engineering, and software architecture.</p>
+            <dl class="cred-facts">
+              <div>
+                <dt>Period</dt>
+                <dd>Sep 2021 - Jul 2025</dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd>Vellore, India</dd>
+              </div>
+              <div>
+                <dt>CGPA</dt>
+                <dd class="cred-gpa">8.05 / 10.0</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="cred-certs">
+            <span class="cred-sub">Certifications</span>
+            <ul class="cert-list">
+              <li class="cert-row">
+                <span class="cert-name">Agentic AI and Product Management</span>
+                <span class="cert-org">IIT-Patna (i-Hub)</span>
+              </li>
+              <li class="cert-row">
+                <span class="cert-name">AWS Certified Cloud Practitioner</span>
+                <span class="cert-org">Amazon Web Services</span>
+              </li>
+              <li class="cert-row">
+                <span class="cert-name">Azure Administrator</span>
+                <span class="cert-org">Microsoft</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= 7. Contact Strip -->
+    <section class="section section--ruled contact-section" id="contact" aria-labelledby="contact-heading">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 id="contact-heading">Get in touch. <span class="muted">Open to backend, distributed systems, and AI infrastructure roles.</span></h2>
+        </div>
+
+        <div class="contact-layout">
+          <div class="contact-primary">
+            <a href="mailto:kshrihari0611@gmail.com" class="contact-email">kshrihari0611@gmail.com</a>
+            <div class="contact-primary-actions">
+              <button type="button" class="btn btn--secondary btn--sm" id="copyEmailBtn" data-email="kshrihari0611@gmail.com">Copy email</button>
+              <a href="/cv/Shrihari_Kulkarni_CV.pdf" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Download CV</a>
+            </div>
+            <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+          </div>
+
+          <div class="contact-links">
+            <a href="https://linkedin.com/in/kshrihari0611" target="_blank" rel="noopener" class="contact-link-row">
+              <div>
+                <strong>LinkedIn</strong>
+                <small>Work history, recommendations, and messages</small>
+              </div>
+              <span class="contact-link-handle">in/kshrihari0611</span>
+            </a>
+
+            <a href="https://github.com/shrihari808" target="_blank" rel="noopener" class="contact-link-row">
+              <div>
+                <strong>GitHub</strong>
+                <small>Source code, C++ audio engines, PyPI packages, and RAG systems</small>
+              </div>
+              <span class="contact-link-handle">@shrihari808</span>
+            </a>
+
+            <a href="https://leetcode.com/u/kshrihari0611/" target="_blank" rel="noopener" class="contact-link-row">
+              <div>
+                <strong>LeetCode</strong>
+                <small>Data structures and algorithms practice</small>
+              </div>
+              <span class="contact-link-handle">u/kshrihari0611</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- Main Application Script (ES Module with Vite) -->
+  <!-- ========================================================= Dark Closing Footer -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-wordmark" aria-hidden="true">Shrihari Kulkarni</div>
+      <div class="footer-meta">
+        <span>&copy; 2026 Shrihari Kulkarni · Backend and Applied AI Engineer</span>
+        <nav class="footer-nav" aria-label="Footer links">
+          <a href="#experience">Experience</a>
+          <a href="#works">Projects</a>
+          <a href="#arsenal">Skills</a>
+          <a href="/cv/Shrihari_Kulkarni_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+          <a href="#top">Back to top</a>
+        </nav>
+        <span>Bangalore, India</span>
+      </div>
+    </div>
+  </footer>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

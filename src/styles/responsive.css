@@ -1,241 +1,160 @@
-/* ============================================================= Responsive Media Queries */
-@media (max-width: 960px) {
-  .telemetry-grid { grid-template-columns: repeat(2, 1fr); }
-  .cred-grid { grid-template-columns: 1fr; }
-  .contact-card-grid { grid-template-columns: 1fr; }
-  .arsenal-row { grid-template-columns: 1fr; gap: 10px; }
-  .exp-card, .work-card { max-width: 720px; }
+/* ==========================================================================
+   Explicit Responsive Collapse Rules (1024px, 860px, 640px)
+   Zero horizontal overflow at 390px and 320px
+   ========================================================================== */
 
-  /* Mobile menu: section links collapse into a dropdown panel under the header */
-  .nav-toggle { display: inline-flex; }
-  .nav-links {
-    position: absolute; top: calc(100% + 8px); left: 12px; right: 12px;
-    flex-direction: column; align-items: stretch; gap: 2px;
-    padding: 8px; border-radius: 16px;
-    background: rgba(11, 15, 28, 0.97);
-    border: 1px solid var(--border);
-    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8);
-    opacity: 0; visibility: hidden; pointer-events: none;
-    transform: translateY(-8px);
-    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+@media (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
-  .nav.is-open .nav-links {
-    opacity: 1; visibility: visible; pointer-events: auto;
-    transform: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
+
+  .project-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
   }
-  .nav-links a {
-    padding: 14px 12px; border-radius: 10px; font-size: 13px;
+
+  .skills-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .nav-links a:hover { background: rgba(255, 255, 255, 0.04); }
+
+  .cred-split,
+  .contact-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
 }
 
-/* Mobile Viewport (< 769px): React Bits Native Sticky <ScrollStack /> Architecture */
-@media (max-width: 768px) {
-  .nav {
-    height: 52px;
-    padding: 0 16px;
+@media (max-width: 860px) {
+  :root {
+    --nav-h: 58px;
   }
 
-  .page-container {
-    padding: 0 14px;
+  .nav-text-link {
+    display: none;
   }
 
-  .stack-section {
-    padding: 24px 0 48px;
+  .nav-toggle {
+    display: inline-flex;
   }
 
-  /* Section Header: Scrolls naturally so cards have full viewport space */
-  .stack-header {
-    padding: 0 0 14px;
-    margin-bottom: 16px;
+  .nav-links {
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line-strong);
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px var(--gut) 16px;
+    display: none;
+    box-shadow: var(--shadow-drawer);
+  }
+
+  .site-nav.is-open .nav-links {
+    display: flex;
+  }
+
+  .nav-links a {
+    padding: 12px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 1rem;
+  }
+
+  .nav-links a:last-child {
+    border-bottom: 0;
+  }
+
+  .nav-links a.is-active::after {
+    display: none;
+  }
+
+  .exp-row {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .exp-kpi {
+    max-width: none;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-inner {
+    gap: 12px;
+  }
+
+  .nav-actions {
     gap: 8px;
   }
 
-  .sec-tag {
-    font-size: 10.5px;
-    margin-bottom: 2px;
+  .btn--nav {
+    padding: 0 11px;
+    font-size: 0.8125rem;
   }
 
-  .sec-title {
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.25;
+  .hero-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
   }
 
-  .sec-desc {
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--text-muted);
-    margin-bottom: 6px;
+  .hero-metric dd {
+    font-size: 1.25rem;
   }
 
-  .stack-progress {
-    width: 80px;
-    margin-top: 4px;
+  .ledger-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
 
-  /* ScrollStack card: sticky offsets, heights and margins come from initScrollStack() */
-  .exp-card,
-  .work-card {
-    max-width: 100%;
-    padding: clamp(18px, 2.6vh, 24px) clamp(16px, 4vw, 22px);
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 -10px 28px -6px rgba(0, 0, 0, 0.8), 0 16px 40px rgba(0, 0, 0, 0.6);
-    border: 1px solid var(--border-focus);
-    margin-bottom: clamp(90px, 16vh, 140px);
+  .ledger-foot {
+    flex-direction: column;
+    gap: 4px;
   }
 
-  .border-glow-inner {
-    touch-action: pan-y;
+  .ledger-foot-val {
+    text-align: left;
   }
 
-  /* Experience Card: Highly Legible Typography & Tight Content Density */
-  .exp-card-top-tag {
-    margin-bottom: 8px;
+  .skills-grid {
+    grid-template-columns: 1fr;
   }
-  .exp-num-badge {
-    font-size: 11px;
+
+  .cred-facts {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
-  .exp-badge-current {
-    font-size: 10px;
-    padding: 2px 8px;
-  }
-  .exp-header {
+
+  .cert-row,
+  .contact-link-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
-    margin-bottom: 12px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   }
-  .exp-role {
-    font-size: clamp(17px, 4.4vw, 19.5px);
-    font-weight: 600;
-    line-height: 1.25;
-  }
-  .exp-company {
-    font-size: clamp(17px, 4.4vw, 19.5px);
-  }
-  .exp-meta {
+
+  .cert-org {
     text-align: left;
-    font-size: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .exp-meta .location {
-    display: inline;
-    margin-top: 0;
-  }
-  .exp-points {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin: 0;
-    padding: 0;
-  }
-  .exp-points li {
-    font-size: clamp(13px, 3.4vw, 14.5px);
-    line-height: 1.58;
-    color: #E2E8F0;
-    padding-left: 16px;
-  }
-  .exp-points li::before {
-    font-size: 16px;
-    line-height: 1.2;
-  }
-  .exp-points strong {
-    color: #FFFFFF;
-  }
-  .exp-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
 
-  /* Works Card: Highly Legible Typography & Tight Content Density */
-  .work-meta-row {
-    margin-bottom: 8px;
+  .btn-row .btn {
+    flex: 1 1 auto;
   }
-  .work-tag {
-    font-size: 11px;
+}
+
+@media (max-width: 540px) {
+  .btn--nav {
+    display: none;
   }
-  .work-date {
-    font-size: 11.5px;
-  }
-  .work-card h3 {
-    font-size: clamp(17px, 4.4vw, 19.5px);
-    font-weight: 600;
-    margin-bottom: 8px;
-    line-height: 1.25;
-  }
-  .work-desc {
+
+  .nav-links a.nav-drawer-cv {
     display: block;
-    font-size: clamp(12.5px, 3.2vw, 13.5px);
-    line-height: 1.5;
-    color: #CBD5E1;
-    margin-bottom: 10px;
-  }
-  .work-bullets {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 0 0 10px 0;
-    padding: 0;
-  }
-  .work-bullets li {
-    font-size: clamp(13px, 3.3vw, 14px);
-    line-height: 1.55;
-    color: #E2E8F0;
-    padding-left: 14px;
-  }
-  .work-bullets li::before {
-    font-size: 14px;
-  }
-  .work-footer {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-  }
-  .work-links {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .work-link-btn {
-    font-size: 11.5px;
-    padding: 6px 14px;
-    border-radius: 14px;
-  }
-  .work-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-  .work-pill {
-    font-size: 11px;
-    padding: 4px 9px;
-    border-radius: 6px;
-  }
-}
-
-@media (max-width: 600px) {
-  .telemetry-grid { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .exp-card, .work-card {
-    position: relative !important;
-    top: auto !important;
-    transform: none !important;
-    margin-bottom: 24px !important;
+    color: var(--accent);
+    font-weight: 500;
   }
 }
