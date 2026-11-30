@@ -48,7 +48,6 @@
       <a class="skip-link" href="#main">Skip to content</a>
 
       <a href="#top" class="nav-brand">
-        <span class="nav-mark" aria-hidden="true">SK</span>
         <span class="nav-name">Shrihari Kulkarni</span>
       </a>
 
@@ -178,9 +177,12 @@
 
     <!-- ========================================================= 2. Editorial Statement (word-highlight) -->
     <section class="section statement-band" id="statement" aria-label="Engineering focus">
-      <div class="wrap">
+      <div class="wrap statement-stack">
         <p class="statement-text" data-word-highlight>
-          I build backend services and AI pipelines that hold up under real load, <strong>measured by p95 latency, memory ceilings,</strong> and evaluated retrieval accuracy rather than demos.
+          I build backend services and AI pipelines that hold up under real load, <strong>measured by p95 latency, memory ceilings, and evaluated retrieval accuracy</strong> rather than fragile demos.
+        </p>
+        <p class="statement-sub">
+          In practice, that means profiling slow SQL queries and indexing schemas before rewriting an endpoint, layering semantic routing and Redis caching so LLM spend stays predictable at scale, and gating RAG releases behind reproducible Hit@k, guardrail, and citation faithfulness benchmarks instead of hand-picked prompts.
         </p>
       </div>
     </section>
@@ -260,7 +262,7 @@
               <div class="exp-org">Medblocks</div>
               <div class="exp-loc">Bangalore, India</div>
               <div class="exp-kpi">
-                <span class="exp-kpi-val">Tempo</span>
+                <span class="exp-kpi-val">Grafana</span>
                 <span class="exp-kpi-lbl">End-to-end trace visibility</span>
               </div>
             </div>
@@ -272,10 +274,10 @@
                   <strong>Clinical documentation automation:</strong> Engineered clinical pipelines in TypeScript, SvelteKit, and PostgreSQL combining speech-to-text, form auto-population, and FHIR/OpenEHR schema validation.
                 </li>
                 <li>
-                  <strong>Distributed observability:</strong> Instrumented Grafana Tempo distributed tracing across backend microservices to isolate slow parameterized endpoints, identify database bottlenecks, and improve system throughput.
+                  <strong>Distributed observability:</strong> Instrumented Grafana distributed tracing across backend microservices to isolate slow parameterized endpoints, identify database bottlenecks, and improve system throughput.
                 </li>
               </ul>
-              <p class="inline-stack">TypeScript · SvelteKit · PostgreSQL · Python · Microservices · Grafana Tempo · FHIR / OpenEHR</p>
+              <p class="inline-stack">TypeScript · SvelteKit · PostgreSQL · Python · Microservices · Grafana · FHIR / OpenEHR</p>
             </div>
           </article>
         </div>
@@ -290,16 +292,35 @@
           <p class="sec-lead">Four open-source builds and peer-reviewed studies with reproducible benchmarks and production links.</p>
         </div>
 
-        <div class="filter-bar" role="tablist" aria-label="Filter projects by category">
-          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">All (4)</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">AI &amp; RAG</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="systems">Systems</button>
-          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="research">Research</button>
+        <div class="filter-toolbar">
+          <div class="filter-bar" role="tablist" aria-label="Filter projects by collection or category">
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="all">All (4)</button>
+            <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="showcase">Showcase (4)</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="ai">AI &amp; RAG</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="systems">Systems</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="research">Research</button>
+          </div>
+
+          <div class="filter-selects">
+            <label class="filter-select-wrap">
+              <span class="sr-only">Filter by programming language</span>
+              <select id="langFilter" class="filter-select" aria-label="Filter by programming language">
+                <option value="">All languages</option>
+              </select>
+            </label>
+            <label class="filter-select-wrap">
+              <span class="sr-only">Filter by framework</span>
+              <select id="frameworkFilter" class="filter-select" aria-label="Filter by framework">
+                <option value="">All frameworks</option>
+              </select>
+            </label>
+            <button type="button" class="filter-reset" id="resetFiltersBtn" hidden>Reset</button>
+          </div>
         </div>
 
         <div class="project-list" id="projectList">
           <!-- Project 1: MarketMind -->
-          <article class="project-row" id="project-marketmind" data-category="ai">
+          <article class="project-row" id="project-marketmind" data-category="ai" data-showcase="true" data-languages="Python,TypeScript,JavaScript" data-frameworks="FastAPI,React,LanceDB,SQLAlchemy,PyTest">
             <div class="project-main">
               <div class="project-meta">
                 <span>AI &amp; Financial RAG</span>
@@ -319,7 +340,7 @@
               </ul>
               <div class="project-actions">
                 <a href="https://market-mind-api.vercel.app" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Open live platform</a>
-                <a href="https://github.com/shrihari808/MarketMind-API" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View API source</a>
+                <a href="https://github.com/shrihari808/MarketMind-API" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View GitHub Repo</a>
               </div>
             </div>
 
@@ -357,7 +378,7 @@
           </article>
 
           <!-- Project 2: FLint -->
-          <article class="project-row" id="project-flint" data-category="systems">
+          <article class="project-row" id="project-flint" data-category="systems" data-showcase="true" data-languages="Rust,C++,JavaScript" data-frameworks="JUCE,Node.js,Iroh">
             <div class="project-main">
               <div class="project-meta">
                 <span>Systems &amp; Audio Core</span>
@@ -376,7 +397,7 @@
                 </li>
               </ul>
               <div class="project-actions">
-                <a href="https://github.com/shrihari808/FLint" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View repository</a>
+                <a href="https://github.com/shrihari808/FLint" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View GitHub Repo</a>
               </div>
             </div>
 
@@ -402,16 +423,17 @@
               <div class="spec-icons" aria-label="Key technologies">
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/cplusplus.svg" alt="" width="14" height="14">C++</span>
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/nodedotjs.svg" alt="" width="14" height="14">Node.js</span>
+                <span class="spec-chip">Rust</span>
                 <span class="spec-chip">JUCE</span>
+                <span class="spec-chip">Iroh</span>
                 <span class="spec-chip">VST3</span>
-                <span class="spec-chip">P2P Protocols</span>
                 <span class="spec-chip">Sidecar IPC</span>
               </div>
             </aside>
           </article>
 
           <!-- Project 3: Research Publication -->
-          <article class="project-row" id="project-solar" data-category="research">
+          <article class="project-row" id="project-solar" data-category="research" data-showcase="true" data-languages="Python,C++" data-frameworks="PyTorch,XGBoost,Scikit-Learn">
             <div class="project-main">
               <div class="project-meta">
                 <span>Peer-Reviewed Publication</span>
@@ -454,7 +476,7 @@
                 </div>
               </dl>
               <div class="spec-icons" aria-label="Key technologies">
-                <span class="spec-chip"><img class="ic ic-14" src="/icons/pytorch.svg" alt="" width="14" height="14">Deep Sequence</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/pytorch.svg" alt="" width="14" height="14">PyTorch</span>
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/espressif.svg" alt="" width="14" height="14">ESP32 INT8</span>
                 <span class="spec-chip">TCN-GNN</span>
                 <span class="spec-chip">XGBoost</span>
@@ -465,7 +487,7 @@
           </article>
 
           <!-- Project 4: Packaged AutoML Engine -->
-          <article class="project-row" id="project-automl" data-category="ai">
+          <article class="project-row" id="project-automl" data-category="ai" data-showcase="true" data-languages="Python" data-frameworks="Scikit-Learn">
             <div class="project-main">
               <div class="project-meta">
                 <span>ML Infrastructure · PyPI</span>
@@ -485,7 +507,7 @@
               </ul>
               <div class="project-actions">
                 <a href="https://pypi.org/project/curdrice-v2/" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View PyPI release</a>
-                <a href="https://github.com/shrihari808/curdrice-auto-ml" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View repository</a>
+                <a href="https://github.com/shrihari808/curdrice-auto-ml" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View GitHub Repo</a>
               </div>
             </div>
 
@@ -517,6 +539,11 @@
               </div>
             </aside>
           </article>
+        </div>
+
+        <div class="projects-empty" id="projectsEmpty" hidden>
+          <p>No projects match this filter combination.</p>
+          <button type="button" class="btn btn--secondary btn--sm" id="emptyResetBtn">Reset filters</button>
         </div>
       </div>
     </section>
@@ -621,10 +648,6 @@
                 <dt>Location</dt>
                 <dd>Vellore, India</dd>
               </div>
-              <div>
-                <dt>CGPA</dt>
-                <dd class="cred-gpa">8.05 / 10.0</dd>
-              </div>
             </dl>
           </div>
 
@@ -658,9 +681,10 @@
 
         <div class="contact-layout">
           <div class="contact-primary">
-            <a href="mailto:kshrihari0611@gmail.com" class="contact-email">kshrihari0611@gmail.com</a>
+            <span class="contact-email">kshrihari0611@gmail.com</span>
             <div class="contact-primary-actions">
               <button type="button" class="btn btn--secondary btn--sm" id="copyEmailBtn" data-email="kshrihari0611@gmail.com">Copy email</button>
+              <a href="mailto:kshrihari0611@gmail.com" class="btn btn--secondary btn--sm">Send email</a>
               <a href="/cv/Shrihari_Kulkarni_CV.pdf" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Download CV</a>
             </div>
             <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>

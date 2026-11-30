@@ -145,6 +145,22 @@
   .btn-row .btn {
     flex: 1 1 auto;
   }
+
+  .filter-toolbar {
+    align-items: stretch;
+  }
+
+  .filter-selects {
+    width: 100%;
+  }
+
+  .filter-select-wrap {
+    flex: 1 1 130px;
+  }
+
+  .filter-select {
+    width: 100%;
+  }
 }
 
 @media (max-width: 540px) {

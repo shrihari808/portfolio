@@ -17,26 +17,18 @@
 }
 
 .contact-email {
-  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: clamp(1.18rem, 2vw, 1.65rem);
   font-weight: 500;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   color: var(--ink);
-  text-decoration: none;
   border-bottom: 1.5px solid var(--line-strong);
   padding-bottom: 4px;
   word-break: break-all;
-  transition: color 150ms ease, border-color 150ms ease;
-}
-
-.contact-email:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-
-.contact-email:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 4px;
-  border-radius: 3px;
+  cursor: text;
+  user-select: text;
+  -webkit-user-select: text;
 }
 
 .contact-primary-actions {

@@ -21,33 +21,144 @@ import { initWordHighlight } from './word-highlight.js';
   // --- 2. Editorial Statement Word-Highlight ---
   initWordHighlight('[data-word-highlight]');
 
-  // --- 3. Projects Category Filter ---
+  // --- 3. Projects Collection, Category, Language & Framework Filters ---
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
   const projectRows = Array.from(document.querySelectorAll('.project-row'));
+  const langSelect = document.getElementById('langFilter');
+  const frameworkSelect = document.getElementById('frameworkFilter');
+  const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+  const emptyResetBtn = document.getElementById('emptyResetBtn');
+  const projectsEmpty = document.getElementById('projectsEmpty');
 
-  function setProjectFilter(filter) {
+  const parseList = (str) =>
+    (str || '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+  // Auto-sync All & Showcase counts + populate Language & Framework dropdowns from project rows
+  const allBtn = filterBtns.find((b) => b.dataset.filter === 'all');
+  const showcaseBtn = filterBtns.find((b) => b.dataset.filter === 'showcase');
+  if (allBtn) allBtn.textContent = `All (${projectRows.length})`;
+  if (showcaseBtn) {
+    const showcaseCount = projectRows.filter((r) => r.dataset.showcase === 'true').length;
+    showcaseBtn.textContent = `Showcase (${showcaseCount})`;
+  }
+
+  const languages = new Set();
+  const frameworks = new Set();
+  projectRows.forEach((row) => {
+    parseList(row.dataset.languages).forEach((l) => languages.add(l));
+    parseList(row.dataset.frameworks).forEach((f) => frameworks.add(f));
+  });
+
+  if (langSelect) {
+    Array.from(languages)
+      .sort((a, b) => a.localeCompare(b))
+      .forEach((lang) => {
+        const opt = document.createElement('option');
+        opt.value = lang;
+        opt.textContent = lang;
+        langSelect.appendChild(opt);
+      });
+  }
+
+  if (frameworkSelect) {
+    Array.from(frameworks)
+      .sort((a, b) => a.localeCompare(b))
+      .forEach((fw) => {
+        const opt = document.createElement('option');
+        opt.value = fw;
+        opt.textContent = fw;
+        frameworkSelect.appendChild(opt);
+      });
+  }
+
+  const filterState = {
+    tab: 'showcase',
+    lang: '',
+    framework: ''
+  };
+
+  function applyProjectFilters() {
     filterBtns.forEach((btn) => {
-      const active = btn.dataset.filter === filter;
+      const active = btn.dataset.filter === filterState.tab;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
+
+    if (langSelect) {
+      langSelect.value = filterState.lang;
+      langSelect.classList.toggle('is-filtered', Boolean(filterState.lang));
+    }
+    if (frameworkSelect) {
+      frameworkSelect.value = filterState.framework;
+      frameworkSelect.classList.toggle('is-filtered', Boolean(filterState.framework));
+    }
+
+    let visibleCount = 0;
     projectRows.forEach((row) => {
-      const match = filter === 'all' || row.dataset.category === filter;
-      row.hidden = !match;
+      const tabMatch =
+        filterState.tab === 'all' ||
+        (filterState.tab === 'showcase'
+          ? row.dataset.showcase === 'true'
+          : row.dataset.category === filterState.tab);
+      const langMatch = !filterState.lang || parseList(row.dataset.languages).includes(filterState.lang);
+      const fwMatch = !filterState.framework || parseList(row.dataset.frameworks).includes(filterState.framework);
+
+      const show = tabMatch && langMatch && fwMatch;
+      row.hidden = !show;
+      if (show) visibleCount++;
     });
+
+    if (projectsEmpty) projectsEmpty.hidden = visibleCount > 0;
+    if (resetFiltersBtn) {
+      const hasExtra = Boolean(filterState.lang || filterState.framework || visibleCount === 0);
+      resetFiltersBtn.hidden = !hasExtra;
+    }
+  }
+
+  function resetAllFilters(targetTab = 'showcase') {
+    filterState.tab = targetTab;
+    filterState.lang = '';
+    filterState.framework = '';
+    applyProjectFilters();
   }
 
   filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => setProjectFilter(btn.dataset.filter || 'all'));
+    btn.addEventListener('click', () => {
+      filterState.tab = btn.dataset.filter || 'showcase';
+      applyProjectFilters();
+    });
   });
 
-  // If clicking a Hero Ledger link targeting a hidden project, reset filter to 'all' first
+  if (langSelect) {
+    langSelect.addEventListener('change', () => {
+      filterState.lang = langSelect.value;
+      applyProjectFilters();
+    });
+  }
+
+  if (frameworkSelect) {
+    frameworkSelect.addEventListener('change', () => {
+      filterState.framework = frameworkSelect.value;
+      applyProjectFilters();
+    });
+  }
+
+  if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', () => resetAllFilters('showcase'));
+  if (emptyResetBtn) emptyResetBtn.addEventListener('click', () => resetAllFilters('all'));
+
+  // Initial render (Showcase selected by default)
+  applyProjectFilters();
+
+  // If clicking a Hero Ledger link targeting a hidden project, clear filters to reveal it
   document.querySelectorAll('.ledger-row[href^="#project-"]').forEach((link) => {
     link.addEventListener('click', () => {
       const targetId = link.getAttribute('href').slice(1);
       const targetRow = document.getElementById(targetId);
       if (targetRow && targetRow.hidden) {
-        setProjectFilter('all');
+        resetAllFilters('all');
       }
     });
   });

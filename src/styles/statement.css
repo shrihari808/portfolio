@@ -8,6 +8,12 @@
   background: var(--surface);
 }
 
+.statement-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
 .statement-text {
   font-size: clamp(1.5rem, 2.7vw, 2.35rem);
   font-weight: 500;
@@ -16,6 +22,13 @@
   max-width: 34ch;
   color: var(--ink);
   text-wrap: pretty;
+}
+
+.statement-sub {
+  font-size: var(--t-lead);
+  line-height: 1.66;
+  color: var(--ink-2);
+  max-width: 64ch;
 }
 
 .statement-text strong {
