@@ -10,8 +10,9 @@
   }
 
   .project-row {
+    flex: 0 0 88%;
     grid-template-columns: 1fr;
-    gap: 24px;
+    gap: 20px;
   }
 
   .skills-grid {
@@ -160,6 +161,25 @@
 
   .filter-select {
     width: 100%;
+  }
+
+  .project-rail-hint,
+  .project-rail-progress {
+    display: none;
+  }
+
+  .project-row {
+    flex: 0 0 91%;
+    padding: 18px;
+    gap: 18px;
+  }
+
+  .rail-dot {
+    width: 16px;
+  }
+
+  .rail-dot.is-active {
+    width: 26px;
   }
 }
 

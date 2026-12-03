@@ -8,7 +8,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px 16px;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 .filter-bar {
@@ -99,7 +99,8 @@
 
 .projects-empty {
   padding: 40px 24px;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
   background: var(--surface-card);
   display: flex;
   flex-direction: column;
@@ -146,20 +147,278 @@
   outline-offset: 2px;
 }
 
-.project-list {
+/* Sticky Scroll Runway & Horizontal Pan Stage */
+.projects-scroll-runway {
+  position: relative;
+}
+
+.projects-scroll-runway[hidden] {
+  display: none;
+}
+
+.projects-pin-stage {
+  background: var(--bg);
+}
+
+.projects-scroll-runway.is-scroll-pan .projects-pin-stage {
+  position: sticky;
+  top: var(--nav-h);
+  padding-top: 6px;
+  padding-bottom: 10px;
+}
+
+.projects-stage-inner {
   display: flex;
   flex-direction: column;
+}
+
+/* Horizontal Rail Controls */
+.project-rail-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0 12px;
   border-top: 1px solid var(--line);
 }
 
+.project-rail-controls[hidden] {
+  display: none;
+}
+
+.project-rail-status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.project-rail-counter {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.project-rail-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.project-rail-progress {
+  position: relative;
+  width: 96px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.project-rail-progress-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0.06);
+  will-change: transform;
+}
+
+.rail-dot {
+  width: 22px;
+  height: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: var(--line-strong);
+  cursor: pointer;
+  transition: width 200ms var(--ease), background-color 180ms ease;
+}
+
+.rail-dot:hover {
+  background: var(--muted);
+}
+
+.rail-dot.is-active {
+  width: 34px;
+  background: var(--accent);
+}
+
+.rail-dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.project-rail-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.project-rail-hint {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+.rail-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line-strong);
+  background: var(--surface-card);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, opacity 150ms ease;
+}
+
+.rail-btn:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--ink);
+}
+
+.rail-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.rail-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+/* Viewport mask: clips cleanly when sticky runway scrubs horizontally */
+.project-viewport {
+  position: relative;
+}
+
+.project-viewport[hidden] {
+  display: none;
+}
+
+.projects-scroll-runway.is-scroll-pan .project-viewport {
+  overflow: hidden;
+  margin-inline: -4px;
+  padding-inline: 4px;
+}
+
+.projects-scroll-runway.is-scroll-pan .project-viewport::before,
+.projects-scroll-runway.is-scroll-pan .project-viewport::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 44px;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.projects-scroll-runway.is-scroll-pan .project-viewport::before {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), transparent);
+}
+
+.projects-scroll-runway.is-scroll-pan .project-viewport::after {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), transparent);
+}
+
+.projects-scroll-runway.is-scroll-pan .project-viewport.has-more-left::before,
+.projects-scroll-runway.is-scroll-pan .project-viewport.has-more-right::after {
+  opacity: 1;
+}
+
+/* Horizontal Project Track (GSAP-scrubbed on desktop, native scroll-snap on touch/mobile) */
+.project-list {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 24px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.projects-scroll-runway.is-scroll-pan .project-list {
+  overflow: visible;
+  scroll-snap-type: none;
+  padding: 4px 2px 10px;
+  will-change: transform;
+}
+
+.project-list[hidden] {
+  display: none;
+}
+
+.project-list:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: var(--r-md);
+}
+
+.project-list::-webkit-scrollbar {
+  height: 7px;
+}
+
+.project-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.project-list::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+.project-list::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
 .project-row {
+  flex: 0 0 min(86%, 880px);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(280px, 5fr);
-  gap: clamp(24px, 4vw, 52px);
-  padding-block: clamp(32px, 4vw, 48px);
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: minmax(0, 7fr) minmax(250px, 4.4fr);
+  gap: clamp(16px, 2.2vw, 28px);
+  padding: clamp(16px, 2vw, 22px);
+  background: var(--surface-card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-subtle);
   align-items: start;
   scroll-margin-top: calc(var(--nav-h) + 20px);
+  transition: border-color 220ms ease;
+}
+
+.project-row:hover,
+.project-row.is-active-card {
+  border-color: var(--line-strong);
+}
+
+.project-list.is-single {
+  overflow-x: visible;
+  padding-bottom: 4px;
+}
+
+.project-list.is-single .project-row {
+  flex: 0 0 100%;
 }
 
 .project-row[hidden] {
@@ -169,7 +428,17 @@
 .project-main {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 8px;
+  height: 100%;
+}
+
+.project-main .detail-list {
+  gap: 7px;
+}
+
+.project-main .detail-list li {
+  font-size: 0.915rem;
+  line-height: 1.5;
 }
 
 .project-meta {
@@ -184,7 +453,7 @@
 }
 
 .project-title {
-  font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  font-size: clamp(1.22rem, 1.75vw, 1.5rem);
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.024em;
@@ -193,7 +462,7 @@
 
 .project-summary {
   font-size: var(--t-body);
-  line-height: 1.6;
+  line-height: 1.58;
   color: var(--ink-2);
   max-width: 64ch;
 }
@@ -203,37 +472,38 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  padding-top: 6px;
+  margin-top: auto;
+  padding-top: 8px;
 }
 
 /* Right-hand Spec & Benchmark Panel */
 .project-spec {
-  background: var(--surface-card);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--r-md);
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 16px;
 }
 
 .spec-metrics {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 18px;
+  gap: 14px 16px;
 }
 
 .spec-metrics > div {
   display: flex;
   flex-direction: column-reverse;
   gap: 3px;
-  padding-bottom: 12px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--line);
 }
 
 .spec-metrics dd {
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -257,7 +527,7 @@
   gap: 6px;
   padding: 4px 9px;
   border-radius: var(--r-sm);
-  background: var(--surface);
+  background: var(--surface-card);
   border: 1px solid var(--line);
   font-family: var(--font-mono);
   font-size: 0.78rem;

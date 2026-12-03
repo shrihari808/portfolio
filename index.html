@@ -179,10 +179,10 @@
     <section class="section statement-band" id="statement" aria-label="Engineering focus">
       <div class="wrap statement-stack">
         <p class="statement-text" data-word-highlight>
-          I build backend services and AI pipelines that hold up under real load, <strong>measured by p95 latency, memory ceilings, and evaluated retrieval accuracy</strong> rather than fragile demos.
+          I build backend services and AI pipelines for real load, <strong>measured by p95 latency, memory ceilings, and evaluated accuracy.</strong>
         </p>
         <p class="statement-sub">
-          In practice, that means profiling slow SQL queries and indexing schemas before rewriting an endpoint, layering semantic routing and Redis caching so LLM spend stays predictable at scale, and gating RAG releases behind reproducible Hit@k, guardrail, and citation faithfulness benchmarks instead of hand-picked prompts.
+          From indexed SQL and cached LLM routing to benchmark-gated RAG, every release ships on reproducible metrics rather than fragile demos.
         </p>
       </div>
     </section>
@@ -284,7 +284,7 @@
       </div>
     </section>
 
-    <!-- ========================================================= 4. Projects & Published Research (Open Editorial Rows) -->
+    <!-- ========================================================= 4. Projects & Published Research (Scroll-Pinned Horizontal Track) -->
     <section class="section section--ruled" id="works" aria-labelledby="works-heading">
       <div class="wrap">
         <div class="sec-head">
@@ -317,8 +317,37 @@
             <button type="button" class="filter-reset" id="resetFiltersBtn" hidden>Reset</button>
           </div>
         </div>
+      </div>
 
-        <div class="project-list" id="projectList">
+      <div class="projects-scroll-runway" id="projectsRunway">
+        <div class="projects-pin-stage" id="projectsPinStage">
+          <div class="wrap projects-stage-inner">
+            <div class="project-rail-controls" id="projectRailControls" aria-label="Project carousel navigation">
+              <div class="project-rail-status">
+                <span class="project-rail-counter" id="projectRailCounter" aria-live="polite">01 / 04</span>
+                <div class="project-rail-dots" id="projectRailDots" role="group" aria-label="Jump to project"></div>
+                <div class="project-rail-progress" aria-hidden="true">
+                  <span class="project-rail-progress-fill" id="projectRailProgressFill"></span>
+                </div>
+              </div>
+
+              <div class="project-rail-actions">
+                <span class="project-rail-hint" id="projectRailHint">Scroll down to pan</span>
+                <button type="button" class="rail-btn" id="projectPrevBtn" aria-label="Previous project" disabled>
+                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+                <button type="button" class="rail-btn" id="projectNextBtn" aria-label="Next project">
+                  <svg viewBox="0 0 16 16" width="15" height="15" fill="none" aria-hidden="true">
+                    <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="project-viewport" id="projectViewport">
+              <div class="project-list" id="projectList" tabindex="0" role="region" aria-label="Projects and research cards">
           <!-- Project 1: MarketMind -->
           <article class="project-row" id="project-marketmind" data-category="ai" data-showcase="true" data-languages="Python,TypeScript,JavaScript" data-frameworks="FastAPI,React,LanceDB,SQLAlchemy,PyTest">
             <div class="project-main">
@@ -378,25 +407,26 @@
           </article>
 
           <!-- Project 2: FLint -->
-          <article class="project-row" id="project-flint" data-category="systems" data-showcase="true" data-languages="Rust,C++,JavaScript" data-frameworks="JUCE,Node.js,Iroh">
+          <article class="project-row" id="project-flint" data-category="systems" data-showcase="true" data-languages="Rust,C++" data-frameworks="JUCE,Iroh,Axum,Tokio">
             <div class="project-main">
               <div class="project-meta">
                 <span>Systems &amp; Audio Core</span>
-                <span>Aug 2026</span>
+                <span>Dec 2026</span>
               </div>
-              <h3 class="project-title">FLint: P2P Version Control for DAWs</h3>
+              <h3 class="project-title">FLint: P2P Collaboration for FL Studio</h3>
               <p class="project-summary">
-                Hybrid VST3 audio plugin engineered in C++ and JUCE paired with an asynchronous Node.js sidecar service for decentralized project synchronization.
+                DAW-aware, local-first P2P collaboration for FL Studio pairing a 5-crate Rust daemon (Iroh QUIC) with a native C++17/JUCE 8 VST3 and macOS AU plugin.
               </p>
               <ul class="detail-list">
                 <li>
-                  <strong>Sidecar IPC architecture:</strong> Decoupled real-time DSP audio threads in C++/JUCE from network I/O by routing sync commands over local inter-process communication to an asynchronous Node.js sidecar.
+                  <strong>Rust daemon &amp; .flp intelligence:</strong> Built a binary .flp parser for semantic musical diffs, cross-OS plugin compatibility scanning, and BLAKE3-deduplicated Iroh sync (iroh-docs, iroh-blobs, iroh-gossip) with an optional headless seeder over a localhost Axum HTTP/WS API.
                 </li>
                 <li>
-                  <strong>Decentralized collaboration:</strong> Implemented peer-to-peer project state sync using distributed append-only feeds and swarm discovery for low-latency producer collaboration without a central server.
+                  <strong>Lock-free audio plugin &amp; cross-OS beta:</strong> Engineered zero-latency passthrough, AbstractFifo bar-synced FLAC preview capture, and -14 dBFS A/B auditioning in C++/JUCE, shipping v0.3.0-beta.1 for Windows and macOS (universal arm64/x86_64) via GitHub CI.
                 </li>
               </ul>
               <div class="project-actions">
+                <a href="https://github.com/shrihari808/FLint/releases" target="_blank" rel="noopener" class="btn btn--primary btn--sm">Download beta (v0.3.0)</a>
                 <a href="https://github.com/shrihari808/FLint" target="_blank" rel="noopener" class="btn btn--secondary btn--sm">View GitHub Repo</a>
               </div>
             </div>
@@ -404,30 +434,31 @@
             <aside class="project-spec" aria-label="FLint architecture and stack">
               <dl class="spec-metrics">
                 <div>
-                  <dt>Plugin target</dt>
-                  <dd>VST3</dd>
+                  <dt>Plugin targets</dt>
+                  <dd>VST3 / AU</dd>
                 </div>
                 <div>
-                  <dt>Sync model</dt>
-                  <dd>P2P Swarm</dd>
+                  <dt>Sync transport</dt>
+                  <dd>Iroh QUIC</dd>
                 </div>
                 <div>
-                  <dt>Bridge</dt>
-                  <dd>Local IPC</dd>
+                  <dt>Deduplication</dt>
+                  <dd>BLAKE3</dd>
                 </div>
                 <div>
-                  <dt>Runtime</dt>
-                  <dd>C++ / Node</dd>
+                  <dt>Architecture</dt>
+                  <dd>Rust / C++</dd>
                 </div>
               </dl>
               <div class="spec-icons" aria-label="Key technologies">
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/rust.svg" alt="" width="14" height="14">Rust</span>
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/cplusplus.svg" alt="" width="14" height="14">C++</span>
-                <span class="spec-chip"><img class="ic ic-14" src="/icons/nodedotjs.svg" alt="" width="14" height="14">Node.js</span>
-                <span class="spec-chip">Rust</span>
-                <span class="spec-chip">JUCE</span>
+                <span class="spec-chip">JUCE 8</span>
                 <span class="spec-chip">Iroh</span>
-                <span class="spec-chip">VST3</span>
-                <span class="spec-chip">Sidecar IPC</span>
+                <span class="spec-chip">Axum / WS</span>
+                <span class="spec-chip">BLAKE3</span>
+                <span class="spec-chip">VST3 / AU</span>
+                <span class="spec-chip">Tokio</span>
               </div>
             </aside>
           </article>
@@ -539,8 +570,13 @@
               </div>
             </aside>
           </article>
+              </div>
+            </div>
+          </div>
         </div>
+      </div>
 
+      <div class="wrap">
         <div class="projects-empty" id="projectsEmpty" hidden>
           <p>No projects match this filter combination.</p>
           <button type="button" class="btn btn--secondary btn--sm" id="emptyResetBtn">Reset filters</button>
@@ -563,10 +599,11 @@
               <div class="skill-icons" aria-hidden="true">
                 <img class="ic ic-16" src="/icons/python.svg" alt="" width="16" height="16">
                 <img class="ic ic-16" src="/icons/typescript.svg" alt="" width="16" height="16">
+                <img class="ic ic-16 ic-inv" src="/icons/rust.svg" alt="" width="16" height="16">
                 <img class="ic ic-16" src="/icons/cplusplus.svg" alt="" width="16" height="16">
               </div>
             </div>
-            <p class="skill-items">Python, C#, TypeScript, SQL, C++, Java, Go, JavaScript</p>
+            <p class="skill-items">Python, C#, TypeScript, Rust, SQL, C++, Java, Go, JavaScript</p>
           </div>
 
           <div class="skill-col">
@@ -702,7 +739,7 @@
             <a href="https://github.com/shrihari808" target="_blank" rel="noopener" class="contact-link-row">
               <div>
                 <strong>GitHub</strong>
-                <small>Source code, C++ audio engines, PyPI packages, and RAG systems</small>
+                <small>Source code, Rust/C++ audio systems, PyPI packages, and RAG systems</small>
               </div>
               <span class="contact-link-handle">@shrihari808</span>
             </a>

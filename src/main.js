@@ -5,6 +5,7 @@
  */
 
 import { initWordHighlight } from './word-highlight.js';
+import { createProjectsHorizontalRail } from './projects-scroll.js';
 
 (function initPortfolio() {
   'use strict';
@@ -21,14 +22,35 @@ import { initWordHighlight } from './word-highlight.js';
   // --- 2. Editorial Statement Word-Highlight ---
   initWordHighlight('[data-word-highlight]');
 
-  // --- 3. Projects Collection, Category, Language & Framework Filters ---
+  // --- 3. Projects Collection, Category, Language & Framework Filters + Scroll-Pinned Horizontal Pan ---
+  const worksSection = document.getElementById('works');
+  const projectsRunway = document.getElementById('projectsRunway');
+  const projectsPinStage = document.getElementById('projectsPinStage');
+  const projectViewport = document.getElementById('projectViewport');
   const filterBtns = Array.from(document.querySelectorAll('.filter-btn'));
+  const projectList = document.getElementById('projectList');
   const projectRows = Array.from(document.querySelectorAll('.project-row'));
   const langSelect = document.getElementById('langFilter');
   const frameworkSelect = document.getElementById('frameworkFilter');
   const resetFiltersBtn = document.getElementById('resetFiltersBtn');
   const emptyResetBtn = document.getElementById('emptyResetBtn');
   const projectsEmpty = document.getElementById('projectsEmpty');
+
+  const projectsRail = createProjectsHorizontalRail({
+    sectionEl: worksSection,
+    runwayEl: projectsRunway,
+    pinStageEl: projectsPinStage,
+    viewportEl: projectViewport,
+    listEl: projectList,
+    allRows: projectRows,
+    controlsEl: document.getElementById('projectRailControls'),
+    counterEl: document.getElementById('projectRailCounter'),
+    dotsEl: document.getElementById('projectRailDots'),
+    progressFillEl: document.getElementById('projectRailProgressFill'),
+    hintEl: document.getElementById('projectRailHint'),
+    prevBtn: document.getElementById('projectPrevBtn'),
+    nextBtn: document.getElementById('projectNextBtn')
+  });
 
   const parseList = (str) =>
     (str || '')
@@ -80,7 +102,7 @@ import { initWordHighlight } from './word-highlight.js';
     framework: ''
   };
 
-  function applyProjectFilters() {
+  function applyProjectFilters({ resetScroll = true, preservePinAnchor = false } = {}) {
     filterBtns.forEach((btn) => {
       const active = btn.dataset.filter === filterState.tab;
       btn.classList.toggle('is-active', active);
@@ -111,57 +133,81 @@ import { initWordHighlight } from './word-highlight.js';
       if (show) visibleCount++;
     });
 
+    if (projectViewport) projectViewport.hidden = visibleCount === 0;
+    if (projectList) projectList.hidden = visibleCount === 0;
     if (projectsEmpty) projectsEmpty.hidden = visibleCount > 0;
     if (resetFiltersBtn) {
       const hasExtra = Boolean(filterState.lang || filterState.framework || visibleCount === 0);
       resetFiltersBtn.hidden = !hasExtra;
     }
+
+    projectsRail.refresh({ resetScroll, preservePinAnchor });
   }
 
-  function resetAllFilters(targetTab = 'showcase') {
+  function resetAllFilters(targetTab = 'showcase', options = {}) {
     filterState.tab = targetTab;
     filterState.lang = '';
     filterState.framework = '';
-    applyProjectFilters();
+    applyProjectFilters(options);
   }
 
   filterBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       filterState.tab = btn.dataset.filter || 'showcase';
-      applyProjectFilters();
+      applyProjectFilters({ preservePinAnchor: true });
     });
   });
 
   if (langSelect) {
     langSelect.addEventListener('change', () => {
       filterState.lang = langSelect.value;
-      applyProjectFilters();
+      applyProjectFilters({ preservePinAnchor: true });
     });
   }
 
   if (frameworkSelect) {
     frameworkSelect.addEventListener('change', () => {
       filterState.framework = frameworkSelect.value;
-      applyProjectFilters();
+      applyProjectFilters({ preservePinAnchor: true });
     });
   }
 
-  if (resetFiltersBtn) resetFiltersBtn.addEventListener('click', () => resetAllFilters('showcase'));
-  if (emptyResetBtn) emptyResetBtn.addEventListener('click', () => resetAllFilters('all'));
+  if (resetFiltersBtn) {
+    resetFiltersBtn.addEventListener('click', () => resetAllFilters('showcase', { preservePinAnchor: true }));
+  }
+  if (emptyResetBtn) {
+    emptyResetBtn.addEventListener('click', () => resetAllFilters('all', { preservePinAnchor: true }));
+  }
 
   // Initial render (Showcase selected by default)
   applyProjectFilters();
 
-  // If clicking a Hero Ledger link targeting a hidden project, clear filters to reveal it
+  // If clicking a Hero Ledger link targeting a project card, reveal it and pan directly to it
+  function focusProjectCardById(targetId, { smooth = true } = {}) {
+    const targetRow = document.getElementById(targetId);
+    if (!targetRow || !targetRow.classList.contains('project-row')) return;
+
+    if (targetRow.hidden) {
+      resetAllFilters('all', { resetScroll: false });
+    }
+
+    requestAnimationFrame(() => {
+      projectsRail.scrollToCardById(targetId, { smooth });
+    });
+  }
+
   document.querySelectorAll('.ledger-row[href^="#project-"]').forEach((link) => {
-    link.addEventListener('click', () => {
+    link.addEventListener('click', (e) => {
       const targetId = link.getAttribute('href').slice(1);
-      const targetRow = document.getElementById(targetId);
-      if (targetRow && targetRow.hidden) {
-        resetAllFilters('all');
-      }
+      if (!document.getElementById(targetId)) return;
+      e.preventDefault();
+      focusProjectCardById(targetId, { smooth: true });
     });
   });
+
+  if (window.location.hash && window.location.hash.startsWith('#project-')) {
+    focusProjectCardById(window.location.hash.slice(1), { smooth: false });
+  }
 
   // --- 5. Active Section Highlight in Header (IntersectionObserver) ---
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
