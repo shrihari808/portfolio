@@ -1,0 +1,176 @@
+%-------------------------
+% Resume in Latex
+% Author : Jake Gutierrez (Optimized for 1-Page ATS & Workday Standard)
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Tight margins for single-page density
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.72in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Compact section formatting
+\titleformat{\section}{
+  \vspace{-8.5pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-3.5pt}]
+
+\pdfgentounicode=1
+
+% Compact itemize macros
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-1.2pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{1.5pt}\item
+    \begin{tabular*}{0.98\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      {\small #3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-4.5pt}
+}
+
+\newcommand{\resumeProjectHeading}[1]{
+  \vspace{1.5pt}\item
+    \small#1 \vspace{-3.5pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=1pt, parsep=0pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}\vspace{-5.5pt}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.18in, label=$\bullet$, itemsep=0.8pt, parsep=0pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+
+%-------------------------------------------
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\huge \scshape Shrihari Kulkarni} \\ \vspace{2pt}
+    \small \textbf{Backend \& Applied AI Engineer} \(|\) Bangalore, India \(|\) +91 8296267633 \(|\) \href{mailto:kshrihari0611@gmail.com}{\underline{kshrihari0611@gmail.com}} \\
+    \href{https://shrihari-kulkarni.vercel.app/}{\underline{shrihari-kulkarni.vercel.app}} \(|\)
+    \href{https://linkedin.com/in/kshrihari0611}{\underline{linkedin.com/in/kshrihari0611}} \(|\)
+    \href{https://github.com/shrihari808}{\underline{github.com/shrihari808}} \(|\)
+    \href{https://leetcode.com/u/kshrihari0611/}{\underline{leetcode.com/u/kshrihari0611}}
+\end{center}
+
+\vspace{-8pt}
+
+%-----------SUMMARY-----------
+\section{Summary}
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt]
+    \small{\item{
+      Backend and Applied AI Engineer (1.5+ yrs) shipping Python/FastAPI and .NET services in production. Built an LLM gateway with IAM, a RAG engine (-62\% p95 latency, 97.8\% Hit@10, 100\% faithfulness), and a reporting API refactor cutting latency 77\% (6.5s to 1.5s); published ML researcher (MDPI Sensors).
+    }}
+  \end{itemize}\vspace{-4pt}
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+
+    \resumeSubheading
+      {Software Development Engineer}{Mar 2026 -- Present}
+      {Invendis}{Bangalore, India}
+      \resumeItemListStart
+        \resumeItem{Refactored a .NET/C\# reporting API across 300+ MySQL tables/views using Dapper, composite indexes, and in-memory JSON caching to cut latency by 77\% (6.5s to 1.5s on 1,000+ row queries).}
+        \resumeItem{Engineered multi-tenant schema-mapping REST endpoints in ASP.NET Core with EF Core, JSON-driven column aliasing, and JWT cookie auth across 100+ templates, eliminating manual per-ticket endpoint changes and cutting API support tickets.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {AI Developer}{Jul 2025 -- Feb 2026}
+      {Airrchip}{Mumbai, India}
+      \resumeItemListStart
+        \resumeItem{Built a FastAPI RAG service on an Azure VM using Playwright ETL for JS-heavy webpages, context-aware chunking, LangChain, ChromaDB, Gemma embeddings, cross-encoder reranking, Gemini Flash preprocessing, and GPT-4o WebSocket streaming.}
+        \resumeItem{Engineered an LLM Gateway with semantic routing, RouteLLM tiering, RBAC, usage analytics, and Redis caching to offload lightweight queries and serve cached responses, cutting token and compute overhead by up to 80\%.}
+      \resumeItemListEnd
+
+    \resumeSubheading
+      {Data Engineering Intern}{Jan 2025 -- Jun 2025}
+      {Medblocks}{Bangalore, India}
+      \resumeItemListStart
+        \resumeItem{Built clinical documentation automation pipelines in TypeScript, SvelteKit, and PostgreSQL integrating speech-to-text, form auto-population, and FHIR/OpenEHR schema validation.}
+        \resumeItem{Instrumented Grafana Tempo distributed tracing across microservices to isolate slow parameterized endpoints and pinpoint database query bottlenecks.}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS & RESEARCH-----------
+\section{Projects \& Research}
+  \resumeSubHeadingListStart
+
+    \resumeProjectHeading
+      {\textbf{MarketMind: AI RAG Engine} \(|\) \href{https://market-mind-api.vercel.app}{\underline{market-mind-api.vercel.app}} \(|\) \href{https://github.com/shrihari808/MarketMind-API}{\underline{github.com/shrihari808/MarketMind-API}}}
+      \resumeItemListStart
+        \resumeItem{Built a real-time financial document RAG engine (FastAPI, LanceDB, React/TS) supporting SSE streaming under a strict 512MB RAM limit; implemented PostgreSQL SWR and multi-tier caching to cut p95 latency by 62\% and LLM TTFT by 73\%.}
+        \resumeItem{Designed a hybrid retrieval pipeline (full-text + vector search with RRF, table-aware chunking, and Corrective RAG) benchmarked across 157 docs, achieving 97.8\% Hit@10, 100\% guardrail accuracy, and zero hallucinations across 222 claims.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{FLint: P2P Collaboration for FL Studio} \(|\) \emph{Rust, C++, Iroh} \(|\) \href{https://github.com/shrihari808/FLint}{\underline{github.com/shrihari808/FLint}}}
+      \resumeItemListStart
+        \resumeItem{Architected a 5-crate Rust daemon (Tokio, Axum HTTP/WS) with a binary .flp parser for musical, mixer, and automation diffs, signed Iroh QUIC/BLAKE3 P2P sync, Git-style in-place pull with rolling backups, and an optional seeder.}
+        \resumeItem{Built a cross-platform C++17 native plugin with lock-free ring-buffer audio capture, real-time HTTP/WS daemon sync, and safe in-place reload recovery; shipped v0.3.0-beta.4 via GitHub Actions CI, live-tested across Windows and macOS.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Regional Ground-Based IoT Solar Irradiance Monitoring} \(|\) \emph{MDPI Sensors} \(|\) \href{https://doi.org/10.3390/s26185781}{\underline{doi.org/10.3390/s26185781}}}
+      \resumeItemListStart
+        \resumeItem{Published IoT solar irradiance study analyzing 26,145 daytime records across three terrains against NASA POWER data and training 25 regression and sequence models (XGBoost R$^2$ = 0.998, TCN-GNN R$^2$ = 0.968).}
+        \resumeItem{Compiled quantized bias-correction models onto ESP32 microcontrollers in an edge-cloud partition, achieving 46.3 microseconds inference in 11.1 kB flash (gradient-boosted) and 138.1 microseconds in 3.0 kB flash (INT8 neural net).}
+      \resumeItemListEnd
+
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=1.2pt, parsep=0pt]
+    \small{\item{
+      \textbf{Languages}{: Python, C\#, TypeScript, Rust, SQL, C++, Java, Go, JavaScript} \\
+      \textbf{Backend \& APIs}{: .NET Core, ASP.NET, Dapper, EF Core, FastAPI, Flask, Spring Boot, REST, WebSockets, Microservices} \\
+      \textbf{AI \& LLM Systems}{: RAG, LangChain, LangGraph, ChromaDB, LanceDB, RouteLLM, Gemini API, LLM Evals, PyTorch, TensorFlow, Hugging Face} \\
+      \textbf{Databases \& Observability}{: PostgreSQL, MySQL, Redis, Grafana Tempo} \\
+      \textbf{Cloud, DevOps \& Testing}{: AWS, Azure, Docker, Linux, CI/CD (GitHub Actions), PyTest, Playwright, Postman}
+    }}
+  \end{itemize}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Vellore Institute of Technology}{Sep 2021 -- Jul 2025}
+      {B.Tech in Computer Science \& Engineering with Business Systems (CGPA: 8.05/10.0)}{Vellore, India}
+  \resumeSubHeadingListEnd
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+  \begin{itemize}[leftmargin=0.15in, label={}, itemsep=0pt, parsep=0pt]
+    \small{\item{
+      \textbf{Agentic AI \& Product Management} (IIT-Patna) \(|\) \textbf{AWS Certified Cloud Practitioner} \(|\) \textbf{Azure Administrator} (Microsoft)
+    }}
+  \end{itemize}
+
+\end{document}
