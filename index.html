@@ -149,7 +149,7 @@
                 <img class="ic ic-18" src="/icons/python.svg" alt="" width="18" height="18" aria-hidden="true">
                 <div>
                   <strong>MarketMind RAG Engine</strong>
-                  <small>LanceDB · BM25 rerank · SSE streaming</small>
+                  <small>LanceDB Hybrid · Corrective RAG · SSE</small>
                 </div>
               </div>
               <span class="ledger-badge">97.8% Hit@10</span>
@@ -349,22 +349,22 @@
             <div class="project-viewport" id="projectViewport">
               <div class="project-list" id="projectList" tabindex="0" role="region" aria-label="Projects and research cards">
           <!-- Project 1: MarketMind -->
-          <article class="project-row" id="project-marketmind" data-category="ai" data-showcase="true" data-languages="Python,TypeScript,JavaScript" data-frameworks="FastAPI,React,LanceDB,SQLAlchemy,PyTest">
+          <article class="project-row" id="project-marketmind" data-category="ai" data-showcase="true" data-languages="Python,TypeScript,JavaScript" data-frameworks="FastAPI,React,LanceDB,PostgreSQL,PyTest">
             <div class="project-main">
               <div class="project-meta">
-                <span>AI &amp; Financial RAG</span>
-                <span>Sep 2026</span>
+                <span>Applied AI &amp; Backend</span>
+                <span>Dec 2026</span>
               </div>
-              <h3 class="project-title">MarketMind: Market Analytics RAG Engine</h3>
+              <h3 class="project-title">MarketMind: Real-Time Document RAG Engine</h3>
               <p class="project-summary">
-                Multi-source retrieval engine built in FastAPI and LanceDB with bounded-freshness reranking, httpx pooling, and AsyncTTLCache under a strict 512 MB RAM ceiling.
+                Real-time financial document RAG engine built in FastAPI, LanceDB, and React/TypeScript with SSE streaming and multi-tier caching under a strict 512 MB RAM limit.
               </p>
               <ul class="detail-list">
                 <li>
-                  <strong>Throughput and latency:</strong> Cut Postman 3-VU p95 latency 62.4% (8.2s to 3.1s) and raised throughput 5.6x to 2.63 req/s with 0% errors across 179 requests using httpx pooling, 3s tail timeouts, and React/TypeScript SSE streaming.
+                  <strong>Systems &amp; latency:</strong> Implemented PostgreSQL SWR, multi-tier TTL caching, and async connection pooling to cut 3-VU p95 latency 62.4% (8.2s to 3.1s at 2.63 req/s, 0% errors), reduce live LLM TTFT p95 by 73.2%, and shrink the React initial JS bundle 92.7%.
                 </li>
                 <li>
-                  <strong>Evaluation harness:</strong> Benchmarked two-stage BM25 + freshness reranking (&lt;12 ms p95) on 55 stratified queries (157 articles, 580 passages), reaching 97.8% Hit@10, 100% adversarial guardrail accuracy (55/55), 82.9% Gemini-judge citation faithfulness across 146 claims, and 44 passing PyTest tests.
+                  <strong>Hybrid retrieval &amp; evals:</strong> Designed a hybrid retrieval pipeline (full-text + vector search with RRF, table-aware chunking, and Corrective RAG) benchmarked across 157 docs (64 queries), achieving 97.8% Hit@10, 100% guardrail accuracy (64/64), zero hallucinations across 222 evaluated claims, and 177 PyTest tests.
                 </li>
               </ul>
               <div class="project-actions">
@@ -380,7 +380,7 @@
                   <dd>62.4%</dd>
                 </div>
                 <div>
-                  <dt>Hit@10 (55 q)</dt>
+                  <dt>Hit@10</dt>
                   <dd>97.8%</dd>
                 </div>
                 <div>
@@ -388,8 +388,8 @@
                   <dd>&lt;512 MB</dd>
                 </div>
                 <div>
-                  <dt>Rerank p95</dt>
-                  <dd>&lt;12 ms</dd>
+                  <dt>Faithfulness</dt>
+                  <dd>100%</dd>
                 </div>
               </dl>
               <div class="spec-icons" aria-label="Key technologies">
@@ -397,32 +397,32 @@
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/googlegemini.svg" alt="" width="14" height="14">Gemini API</span>
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/react.svg" alt="" width="14" height="14">React</span>
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/typescript.svg" alt="" width="14" height="14">TypeScript</span>
+                <span class="spec-chip"><img class="ic ic-14" src="/icons/postgresql.svg" alt="" width="14" height="14">PostgreSQL</span>
                 <span class="spec-chip">LanceDB</span>
+                <span class="spec-chip">Corrective RAG</span>
                 <span class="spec-chip">SSE Streaming</span>
-                <span class="spec-chip">Trafilatura</span>
                 <span class="spec-chip">PyTest</span>
-                <span class="spec-chip">Postman</span>
               </div>
             </aside>
           </article>
 
           <!-- Project 2: FLint -->
-          <article class="project-row" id="project-flint" data-category="systems" data-showcase="true" data-languages="Rust,C++" data-frameworks="JUCE,Iroh,Axum,Tokio">
+          <article class="project-row" id="project-flint" data-category="systems" data-showcase="true" data-languages="Rust,C++" data-frameworks="Iroh,Axum,Tokio">
             <div class="project-main">
               <div class="project-meta">
-                <span>Systems &amp; Audio Core</span>
+                <span>Systems &amp; P2P Sync</span>
                 <span>Dec 2026</span>
               </div>
               <h3 class="project-title">FLint: P2P Collaboration for FL Studio</h3>
               <p class="project-summary">
-                DAW-aware, local-first P2P collaboration for FL Studio pairing a 5-crate Rust daemon (Iroh QUIC) with a native C++17/JUCE 8 VST3 and macOS AU plugin.
+                Local-first P2P collaboration for FL Studio pairing a 5-crate Rust daemon (Iroh QUIC) with a cross-platform native C++17 desktop plugin for Windows and macOS.
               </p>
               <ul class="detail-list">
                 <li>
-                  <strong>Rust daemon &amp; .flp intelligence:</strong> Built a binary .flp parser for semantic musical diffs, cross-OS plugin compatibility scanning, and BLAKE3-deduplicated Iroh sync (iroh-docs, iroh-blobs, iroh-gossip) with an optional headless seeder over a localhost Axum HTTP/WS API.
+                  <strong>Rust daemon &amp; P2P sync:</strong> Architected a 5-crate Rust daemon (Tokio, Axum HTTP/WS, 49 tests) with a binary .flp parser for musical, mixer, and automation diffs, signed Iroh QUIC/BLAKE3 deduplicated sync, Git-style in-place pull with rolling backups, and an optional headless seeder.
                 </li>
                 <li>
-                  <strong>Lock-free audio plugin &amp; cross-OS beta:</strong> Engineered zero-latency passthrough, AbstractFifo bar-synced FLAC preview capture, and -14 dBFS A/B auditioning in C++/JUCE, shipping v0.3.0-beta.1 for Windows and macOS (universal arm64/x86_64) via GitHub CI.
+                  <strong>Native C++ plugin &amp; cross-OS beta:</strong> Built a cross-platform C++17 plugin with lock-free ring-buffer audio capture, real-time HTTP/WS daemon sync, and safe in-place reload recovery; shipped v0.3.0-beta.4 for Windows and universal macOS via GitHub Actions CI, live-tested across both OSes.
                 </li>
               </ul>
               <div class="project-actions">
@@ -434,8 +434,8 @@
             <aside class="project-spec" aria-label="FLint architecture and stack">
               <dl class="spec-metrics">
                 <div>
-                  <dt>Plugin targets</dt>
-                  <dd>VST3 / AU</dd>
+                  <dt>Targets</dt>
+                  <dd>Win / macOS</dd>
                 </div>
                 <div>
                   <dt>Sync transport</dt>
@@ -453,12 +453,12 @@
               <div class="spec-icons" aria-label="Key technologies">
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/rust.svg" alt="" width="14" height="14">Rust</span>
                 <span class="spec-chip"><img class="ic ic-14" src="/icons/cplusplus.svg" alt="" width="14" height="14">C++</span>
-                <span class="spec-chip">JUCE 8</span>
                 <span class="spec-chip">Iroh</span>
                 <span class="spec-chip">Axum / WS</span>
                 <span class="spec-chip">BLAKE3</span>
-                <span class="spec-chip">VST3 / AU</span>
                 <span class="spec-chip">Tokio</span>
+                <span class="spec-chip">Lock-Free C++</span>
+                <span class="spec-chip">GitHub CI</span>
               </div>
             </aside>
           </article>
@@ -739,7 +739,7 @@
             <a href="https://github.com/shrihari808" target="_blank" rel="noopener" class="contact-link-row">
               <div>
                 <strong>GitHub</strong>
-                <small>Source code, Rust/C++ audio systems, PyPI packages, and RAG systems</small>
+                <small>Source code, Rust/C++ P2P systems, PyPI packages, and RAG systems</small>
               </div>
               <span class="contact-link-handle">@shrihari808</span>
             </a>
